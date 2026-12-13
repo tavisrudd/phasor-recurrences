@@ -1,5 +1,7 @@
 # Minimum Recurrence Width for the Moments of a Planar Walk with Prescribed Step Lengths
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25156682-blue.svg)](https://doi.org/10.5281/zenodo.25156682) · Originally published 2026-12-13 ([10.5281/zenodo.25156683](https://doi.org/10.5281/zenodo.25156683))
+
 Tavis Rudd · December 2026
 
 [Manuscript (PDF)](main.pdf) · [Visual guide (PDF)](visual_proof/phasor-width.pdf) · [TeX source](main.tex) · [Build](#building-the-paper)
