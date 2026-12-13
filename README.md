@@ -41,7 +41,7 @@ This [seven-plate guide](visual_proof/phasor-width.pdf) follows *Minimum Recurre
 
 <a id="proof-plate-1" name="proof-plate-1"></a><a name="user-content-proof-plate-1"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 1. Five different positive frequencies carry eight occupations when repeated endpoints are stacked.](visual_proof/pages/page-2.png)](visual_proof/phasor-width.pdf)
+[![Plate 1. For (1,1,2,2,4) five positive frequencies carry eight occupations. For (3,1,1,1,10) seven positive frequencies carry eight occupations.](visual_proof/pages/page-2.png)](visual_proof/phasor-width.pdf)
 
 <a id="proof-plate-2" name="proof-plate-2"></a><a name="user-content-proof-plate-2"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
