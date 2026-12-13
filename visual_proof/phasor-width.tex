@@ -1,0 +1,564 @@
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdflang={en},pdftitle={How many moments does a recurrence need?},
+ pdfauthor={Tavis Rudd},pdfsubject={Visual guide to Minimum Recurrence Width for the Moments of a Planar Walk with Prescribed Step Lengths}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{cobalt}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{ochre}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\sz}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{cobalt}\ttfamily\sz{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sz{9.5}{11.5}#1\par}}
+\newcommand{\kind}[1]{{\color{secondary}\itshape\sz{9.5}{11.5}#1}}
+\newcommand{\sub}[2]{{\sz{16}{18}#1\hspace{6pt}\hfill\kind{#2}\par}\smallskip}
+\newcommand{\ruleline}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sz{23}{26}#3\par}\vspace{5pt}
+ {\sz{12}{14}#4\par}\vspace{11pt}\ruleline\vspace{14pt}}
+\newcommand{\takeaway}[1]{\par\vfill\ruleline\vspace{10pt}
+ {\centering\sz{13}{16}\bfseries #1\par}
+ \vspace{14pt}\href{https://github.com/tavisrudd/phasor-recurrences}{\mono{github.com/tavisrudd/phasor-recurrences}}\hfill\mono{\pageno/7}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\raggedright}{\end{minipage}}
+\newcommand{\D}{\mathcal D}
+\tikzset{>=Stealth,axis/.style={->,secondary},flow/.style={->,cobalt,thick},
+ ghost/.style={ochre,dashed,thick},every node/.style={inner sep=2pt}}
+\newcommand{\stacks}[3]{%
+ \draw[axis] (-.35,0)--(#2,0) node[right] {$\lambda$};
+ \foreach \x/\lab/\height in {#1}{
+  \draw[secondary] (\x,0)--++(0,-.10) node[below] {$\lab$};
+  \foreach \i in {1,...,\height}{
+   \ifnum\height=1
+    \fill[cobalt] (\x,{.34*\i}) circle (2.6pt);
+   \else
+    \draw[red,thick,fill=white] (\x-.065,{.34*\i-.065}) rectangle ++(.13,.13);
+   \fi}}
+ \node[anchor=west] at (-.35,1.57) {$#3$};}
+\begin{document}
+\color{ink}\sz{10.5}{12.6}
+\mono{VISUAL GUIDE / PLANAR WALKS}\par
+\vfill
+\begin{minipage}[c]{.455\linewidth}
+ {\sz{35}{40}How many moments\\does a recurrence need?\par}
+ \vspace{14pt}
+ {\sz{15}{19}A visual guide to the proof\par}
+ \vspace{28pt}
+ {\sz{13}{16}Minimum Recurrence Width for the Moments\\of a Planar Walk with Prescribed Step Lengths\par}
+ \vspace{9pt}
+ \mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}[c]{.505\linewidth}
+ \centering
+ \begin{tikzpicture}[x=1.18cm,y=1.18cm]
+ \coordinate (P0) at (0,0);
+ \coordinate (P1) at (1,0);
+ \coordinate (P2) at (1,1);
+ \coordinate (P3) at (2.2,2.6);
+ \coordinate (P4) at (3.8,1.4);
+ \coordinate (P5) at (6.2,4.6);
+ \draw[flow,line width=1.25pt] (P0)--node[below] {$1$} (P1);
+ \draw[flow,line width=1.25pt] (P1)--node[pos=.26,right] {$1$} (P2);
+ \draw[flow,line width=1.25pt] (P2)--node[above left] {$2$} (P3);
+ \draw[flow,line width=1.25pt] (P3)--node[pos=.78,above right] {$2$} (P4);
+ \draw[flow,line width=1.25pt] (P4)--node[below right] {$4$} (P5);
+ \draw[white,line width=4pt] (P0)--(P5);
+ \draw[red,->,dashed,line width=1.15pt] (P0)--node[pos=.67,above left] {$Z$} (P5);
+ \node[left] at (P0) {start};
+ \node[right] at (P5) {finish};
+ \end{tikzpicture}
+ \par\vspace{13pt}\raggedright
+ \captionline{\kind{exact example}. One walk with step lengths $1,1,2,2,4$, drawn to scale.
+ Randomize the five directions independently and uniformly.
+ For $H=|Z|^2$, a polynomial recurrence for $\mathbb E H^m$
+ has minimum width eight and needs nine terms. Counting distinct
+ positive signed sums alone would suggest only six terms.}
+\end{minipage}
+\vfill\ruleline\vspace{10pt}
+\href{https://github.com/tavisrudd/phasor-recurrences}{\mono{github.com/tavisrudd/phasor-recurrences}}\hfill\mono{A visual guide in seven plates}
+
+\plate{1}{COLLISIONS}{Why do five frequencies count as eight?}
+{Equal weights first group the sign choices. Different occupations can then land at the same signed sum.}
+\begin{panel}
+\sub{Count minus signs at each length}{exact example}
+Let $H_w=|\sum_i w_i e^{i\theta_i}|^2$ for positive fixed weights
+and independent uniform phases. Write $M_m=\mathbb E H_w^m$.
+For each distinct weight $a_j$, let $n_j$ be its multiplicity and
+let $k_j$ count the minus signs in that group. Set
+\[
+ \D=\prod_j(n_j+1),\qquad
+ \lambda_{\mathbf k}=\sum_j(n_j-2k_j)a_j,\qquad
+ q_\lambda=\#\{\mathbf k:\lambda_{\mathbf k}=\lambda\}.
+\]
+\medskip
+\begin{tikzpicture}[x=1.25cm,y=1.6cm]
+\stacks{0/4/1,1/6/1,2/8/1,3/10/2,4/12/1,5/14/1,6/16/1}{6.65}{(3,1,1,1,10)}
+\end{tikzpicture}
+\captionline{Exact positive frequencies. With the $10$ sign positive,
+the $3$ and the triple of $1$'s contribute $\pm3$ and one of
+$3,1,-1,-3$. The two ways to add zero land at $10$.
+Here $\D=16$, $q_0=0$, and seven frequencies carry eight occupations.}
+\medskip
+
+We seek a fixed relation $\sum_{j=0}^s P_j(m)M_{m+j}=0$ for
+all sufficiently large $m$, with polynomial coefficients and
+$P_0P_s\ne0$. Its width is $s$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Keep the size of each stack}{exact example}
+The involution $k_j\mapsto n_j-k_j$ pairs the positive and
+negative stacks. Zero contributes $q_0$ occupations, leaving
+\[
+  \sum_{\lambda>0}q_\lambda=(\D-q_0)/2 .
+\]
+Each dot is a singleton. An outlined square is one member of a collision.
+\medskip
+
+\begin{tikzpicture}[x=1.30cm,y=1.6cm]
+\stacks{0/0/2,1/2/3,2/4/1,3/6/2,4/8/1,5/10/1}{5.75}{(1,1,2,2,4)}
+\end{tikzpicture}
+\captionline{Exact nonnegative frequencies. The two pairs contribute
+one value each from $\{-2,0,2\}$ and $\{-4,0,4\}$, and the last
+weight contributes $\pm4$. At $2$ the three contributions
+$(2,-4,4),(-2,0,4),(2,4,-4)$ give the same sum.
+Here $\D=18$, $q_0=2$, and five positive frequencies carry eight occupations.}
+\medskip
+
+Why count a stack more than once? The upper bound comes from
+linear algebra. For the lower bound we show that all the
+different choices in the stack survive in the scalar equation.
+\end{panel}
+\takeaway{Both walks have minimum width eight. Count every marker above a positive frequency.}
+
+\plate{2}{PARITY}{How parity gives an upper bound}
+{The Taylor coefficients alternate parity, so we can store the state immediately after the even-to-odd map.}
+\begin{panel}
+\sub{Two maps alternate}{local argument}
+The modified Bessel function is
+$I_0(x)=\sum_{m\ge0}(x/2)^{2m}/(m!)^2$.
+Take $y_j=I_0(a_j t)$ and $z_j=y_j'/a_j$. In the coordinates
+$Y_{\mathbf k}=\prod_j y_j^{n_j-k_j}z_j^{k_j}$ the Bessel equation gives
+\[
+ Y'=(A_0+t^{-1}A_1)Y,\qquad (A_1)_{\mathbf k,\mathbf k}=-|\mathbf k|.
+\]
+The constant matrix $A_0$ changes $k_j$ by one, with row coefficients
+$(n_j-k_j)a_j$ and $k_ja_j$. Its eigenvalues are $\lambda_{\mathbf k}$,
+by taking symmetric powers of the two eigenlines of each matrix
+$\left(\begin{smallmatrix}0&a_j\\a_j&0\end{smallmatrix}\right)$.
+\medskip
+
+$A_0$ exchanges even and odd coordinates and is symmetric after
+diagonal rescaling (scale each coordinate by
+$\sqrt{\prod_j\binom{n_j}{k_j}}$). Thus the two off-diagonal blocks
+have the same rank. Their ranks add to $\D-q_0$, so each has rank
+$r=(\D-q_0)/2$.
+
+\medskip
+Write $A_{oe}$ for the part sending even coordinates to odd
+ones and $A_{eo}$ for the reverse map.
+Writing $Y=\sum_{h\ge0}u_ht^h$ gives
+$(hI-A_1)u_h=A_0u_{h-1}$ for $h>0$.
+Since $y_j$ is even and $z_j$ odd, $u_h$ has the parity of $h$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Read one output per pair}{local argument}
+Write $R_p(h)=(hI-A_{1,p})^{-1}$ on parity $p\in\{e,o\}$.
+The stored state is $v_m=A_{oe}u_{2m}\in\operatorname{im} A_{oe}$.
+\medskip
+
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \node (v) at (.8,2) {$v_m$};
+ \node (o) at (4.4,2) {$u_{2m+1}$};
+ \node (e) at (8.65,2) {$u_{2m+2}$};
+ \node (next) at (11.45,2) {$v_{m+1}$};
+ \node (out) at (8.65,.35) {$b_{m+1}=c u_{2m+2}$};
+ \draw[flow] (v)--node[above] {$R_o(2m+1)$}(o);
+ \draw[flow] (o)--node[above] {$R_e(2m+2)A_{eo}$}(e);
+ \draw[flow] (e)--node[above] {$A_{oe}$}(next);
+ \draw[ghost,->] (e)--node[right] {$c$}(out);
+\end{tikzpicture}
+\captionline{Exact map sequence. The row $c$ selects $\mathbf k=0$.
+The dashed arrow reads the scalar coefficient from the even vector.}
+\medskip
+
+Expanding phase averages gives
+$F(t)=cY(t)=\sum_{m\ge0}b_m t^{2m}$ with
+$b_m=M_m/(4^m(m!)^2)$. Indeed the multinomial expansion of $H_w^m$
+pairs only equal occupation counts from the two conjugate factors,
+giving the coefficients of $\prod_j I_0(a_jt)^{n_j}$.
+
+\medskip
+The $r+1$ outputs $b_{m+1},\ldots,b_{m+r+1}$ are rational rows in
+the same $r$-dimensional state $v_m$. A row dependence gives a
+recurrence after clearing denominators and shifting the start index.
+The ratio between the factorial factors at any two fixed shifts is
+rational in $m$, so the width is unchanged.
+\end{panel}
+\takeaway{The rank of either map gives a recurrence of width at most $(\D-q_0)/2$.}
+
+\plate{3}{SEPARATION}{How can a scalar equation see all the modes?}
+{The recurrence acts on a single product of Bessel functions. We need to show that the same equation holds for every product of the given degrees.}
+\begin{panel}
+\sub{Look along the real ray}{from the paper}
+Rotate the variable to get $F(it)=\prod_j J_0(a_jt)^{n_j}$.
+At scale $a$ the equation $y''+y'/t+a^2y=0$ has two
+solutions $h_\pm\sim t^{-1/2}e^{\pm iat}$, with expansions
+that differentiate term by term (Section 3.1). Products of these choices
+give $\D$ columns of a fundamental matrix $\Phi$. They have
+$n=\sum_j n_j$ factors each.
+
+\medskip
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \k/\col in {0/cobalt,1/red,2/ochre}{
+ \pgfmathsetmacro{\h}{3.85-1.40*\k}
+ \draw[secondary!55] (1.25,\h)--(7.1,\h);
+ \draw[\col,line width=1pt,domain=0:5.8,samples=150] plot ({1.25+\x},{\h+.37*cos((\k+1)*360*\x/2.9)});
+ \node[left] at (1.21,\h) {$\lambda_{\the\numexpr\k+1\relax}$};
+ \draw[flow] (7.32,\h)--(8.65,\h);}
+ \node[anchor=west] at (8.89,3.85) {$c_{\lambda_1}$};
+ \node[anchor=west] at (8.89,2.45) {$c_{\lambda_2}$};
+ \node[anchor=west] at (8.89,1.05) {$c_{\lambda_3}$};
+ \node at (5.35,.19) {average against $e^{-i\lambda t}$};
+\end{tikzpicture}
+\captionline{\kind{illustration}. Schematic separation by frequency. A column with $k_j$
+minus choices at scale $a_j$ oscillates at $\lambda_{\mathbf k}$.
+Columns at the same frequency stay together.}
+\medskip
+
+For a rational row $b(t)$ let $V$ consist of the constant vectors
+$c$ with $b\Phi c=0$ identically. Divide such a relation by the
+highest remaining power of $t$. A sum of pure oscillations
+tends to zero. Average against $e^{-i\lambda t}$ on $[T,2T]$
+and let $T$ grow. Each frequency has zero coefficient. Repeat
+at every lower power.
+\end{panel}\hfill
+\begin{panel}
+\sub{Exclude a flat remainder}{local argument}
+For each frequency component $c_\lambda$, we know $b\Phi c_\lambda$
+and its derivatives decay faster than any power. Why should
+they vanish identically? Stack the rows for successive derivatives
+of $b\Phi$ until the first dependence, writing the stack as
+$B(t)\Phi(t)$. The rows of $B$ are rational.
+
+\medskip
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \draw[cobalt,line width=1.1pt] (1.25,.6)--(10.8,.6);
+ \node[cobalt,above] at (1.7,.6) {$V$};
+ \draw[ghost] (6.2,3.9)--(6.2,.6);
+ \draw[red,->,line width=1.1pt] (6.2,3.9)--(8.7,.6);
+ \fill[cobalt] (8.7,.6) circle(2.4pt);
+ \fill[ink] (6.2,3.9) circle(2.4pt);
+ \node[above] at (6.2,4.04) {$c_\lambda$};
+ \node[left] at (6.15,2.1) {distance};
+ \node[right] at (7.65,2.45) {$-R B\Phi c_\lambda$};
+ \node[below] at (8.7,.55) {$c_\lambda-RB\Phi c_\lambda$};
+\end{tikzpicture}
+\captionline{\kind{illustration}. A distance estimate, drawn schematically. The solid
+arrow reaches the same subspace $V$ for every sufficiently
+large $t$. Its length tends to zero.}
+\medskip
+
+The stack satisfies a closed linear system, so by uniqueness
+its kernel at every large $t$ is precisely $V$. A rational right
+inverse $B^+$ exists. Put $R=\Phi^{-1}B^+$. The leading columns
+of $\Phi$ are independent after removing the oscillations and
+$t^{-n/2}$, so $R$ grows at most polynomially. Since $B\Phi R=I$,
+\[
+ \operatorname{dist}(c_\lambda,V)\ \le\
+ \underbrace{\|R\|}_{\text{polynomial growth}}\,
+ \underbrace{\|B\Phi c_\lambda\|}_{\text{rapid decay}}
+ \ \longrightarrow\ 0 .
+\]
+The distance on the left is constant, so $c_\lambda\in V$.
+\end{panel}
+\takeaway{Every rational relation splits by frequency. We can multiply each component by $e^{i\lambda u}$ and keep the relation.}
+
+\plate{4}{ONE LOOP}{Separate the steps even when their sums coincide}
+{One loop around zero mixes the two choices at each step length. Watch how a single change moves the frequency.}
+\begin{panel}
+\sub{One change per term}{local argument}
+At length $a$ the regular solution $J=J_0(at)$ is real, so it
+uses both conjugate waves $h_+,h_-$. The second solution
+$J\int^t ds/(sJ^2)$ gains $2\pi i J$ on going around zero.
+The loop is $I+N_a$ with $N_a^2=0$. The image and kernel
+of $N_a$ are the line spanned by $J$, so both off-diagonal
+entries are nonzero in the wave basis.
+
+\medskip
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \foreach \i in {0,1,2,3}{
+  \foreach \j in {0,1}{
+   \coordinate (p\i\j) at ({2.45+2.3*\i},{3.7-2.35*\j});
+   \node[fill=white,inner sep=10pt] (a\i\j) at (p\i\j) {$(\i,\j)$};}}
+ \foreach \i/\k in {0/1,1/2,2/3}{
+  \foreach \j in {0,1}{
+   \draw[cobalt,<->,thick] (a\i\j)--(a\k\j);}}
+ \foreach \i in {0,1,2,3}{\draw[ochre,dashed,<->,thick] (a\i0)--(a\i1);}
+ \draw[red,line width=.95pt] (p30) ellipse (.65 and .40);
+ \draw[red,line width=.95pt] (p01) ellipse (.65 and .40);
+ \node at (5.92,4.56) {change one sign on a unit step};
+ \node at (5.92,.38) {change the sign on the step of length three};
+\end{tikzpicture}
+\captionline{Exact slice for $(1,1,1,3,10)$ with the last sign
+positive. A node records minus counts at lengths one and three.
+The circled nodes have the same total frequency $10$.}
+\medskip
+
+Continuation preserves $V$ from Plate 3. The logarithm of the
+tensor product loop also preserves $V$, since it is a polynomial in
+the loop. Indeed the logarithm series stops because the
+loop minus the identity is nilpotent. Its logarithm $N$ adds
+the individual $N_a$ actions on the tensor factors. The
+off-diagonal entries follow the arrows.
+\end{panel}\hfill
+\begin{panel}
+\sub{Conjugate by the phases}{local argument}
+For $U(u)=\operatorname{diag}(e^{i\lambda_{\mathbf k}u})$,
+conjugating the logarithm by $U(u)$ multiplies each entry
+by $e^{i(\lambda_{\rm out}-\lambda_{\rm in})u}$.
+An arrow changing a single choice at length $a$ therefore
+has frequency $2a$ or $-2a$.
+
+\medskip
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \draw[axis] (.3,.85)--(11.8,.85);
+ \foreach \x/\lab in {1/{-6},4/{-2},5.5/0,7/2,10/6}{
+  \draw[secondary] (\x,.85)--(\x,.7) node[below] {$\lab$};}
+ \foreach \x in {1,10}{\draw[ghost,->] (\x,.9)--(\x,3.35);}
+ \foreach \x in {4,7}{\draw[flow] (\x,.9)--(\x,2.36);}
+ \draw[secondary,->] (5.5,.9)--(5.5,1.66);
+ \node at (5.5,4.33) {frequency change on the slice};
+ \node at (1,3.64) {length $3$};
+ \node at (10,3.64) {length $3$};
+ \node at (4,2.75) {length $1$};
+ \node at (7,2.75) {length $1$};
+\end{tikzpicture}
+\captionline{Positions are exact. Heights just separate the labels.
+Each signed length has its own frequency, even at nodes with the
+same total. Allowing the last sign to change adds two more
+frequencies, $-20$ and $20$.}
+\medskip
+
+Writing $D_0$ for the diagonal part gives
+\[
+ U(u)NU(-u)=D_0+\sum_j
+ \big(e^{2ia_ju}R_j+e^{-2ia_ju}L_j\big).
+\]
+Apply this to any vector in $V$ and reduce modulo $V$.
+Independence of the exponentials forces each raising and
+lowering operator $R_j,L_j$ separately to preserve $V$. Their commutators give diagonal
+operators with entries $n_j-2k_j$ up to nonzero factors.
+Interpolation isolates any occupied node. The arrows reach
+all nodes, so a nonzero $V$ contains the whole space.
+\end{panel}
+\takeaway{An equation for the regular product holds on all $\D$ modes. Rotating back gives the same conclusion for $F$.}
+
+\plate{5}{LEADING SYMBOL}{How does a shift become a polynomial root?}
+{Turn a shift in the moment index into a differential operator on the Bessel generating function.}
+\begin{panel}
+\sub{Translate the shifts}{local argument}
+Let $\sum_{j=0}^{s}P_j(m)M_{m+j}=0$ be a nonzero eventual recurrence
+over $\mathbb C$, indexed from its first shift. Its width $s$ is the
+distance between its first and last shifts. Multiply by a common monic
+polynomial vanishing at each exceptional nonnegative index.
+This leaves the leading polynomial unchanged. For $\Theta=t\partial_t$ this operator annihilates $F$.
+\[
+ L=\sum_{j=0}^s t^{2(s-j)}P_j(\Theta/2-j)
+           \prod_{\ell=0}^{j-1}(\Theta-2\ell)^2 .
+\]
+\medskip
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \node (a) at (1.4,1.6) {$b_{m+j}t^{2(m+j)}$};
+ \node (b) at (6.2,1.6) {$\displaystyle\frac{P_j(m)M_{m+j}}{4^m(m!)^2}t^{2(m+j)}$};
+ \node (c) at (6.2,0) {$\displaystyle\frac{P_j(m)M_{m+j}}{4^m(m!)^2}t^{2(m+s)}$};
+ \draw[flow] (a)--node[above] {$P_j(\Theta/2-j)$}node[below] {and product}(b);
+ \draw[flow] (b)--node[right] {multiply by $t^{2(s-j)}$}(c);
+\end{tikzpicture}
+\captionline{Exact coefficient action. On $t^{2(m+j)}$ the squared factors
+supply $4^j((m+j)!/m!)^2$. The same factors kill the Taylor terms with
+index less than $j$.}
+\end{panel}\hfill
+\begin{panel}
+\sub{Read the largest power of $t$}{local argument}
+Put $d=\max_j\deg P_j$ and $p_j=[m^d]P_j(m)$ for the polynomials after
+clearing exceptions. In normal form with all derivatives on the right,
+$\Theta^k$ has top term $t^k\partial_t^k$. Thus the top coefficient
+power of $t$ in $L$ is $h_0=2s+d$, with coefficient polynomial
+in the derivative variable $\xi$
+\[
+ [t^{h_0}]L(t,\xi)
+    =2^{-d}\xi^d\underbrace{\sum_{j=0}^s p_j(\xi^2)^j}_{Q(\xi^2)}.
+\]
+The leading terms for different $j$ have different derivative orders
+$d+2j$, so this polynomial is nonzero.
+\medskip
+
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \node (w) at (1.5,1) {shift span $s$};
+ \node (degree) at (6.6,1) {$\deg Q\le s$};
+ \node (root) at (6.6,-.25) {$\text{root at }\lambda^2$};
+ \draw[flow] (w)--(degree);
+ \draw[ghost,->] (root)--node[right] {Plate 6}(degree);
+\end{tikzpicture}
+\captionline{The degree cannot exceed the width. Plate 6 shows how many times
+each squared frequency must occur as a root.}
+\end{panel}
+\takeaway{A width-$s$ recurrence gives a nonzero polynomial $Q$ of degree at most $s$ in the squared frequency.}
+
+\plate{6}{MULTIPLICITY}{Why a single frequency can force a triple root}
+{When several solutions share an exponential, their distinct leading powers force a repeated root.}
+\begin{panel}
+\sub{Count modes (Section 3.3)}{from the paper}
+Apply an equation for $F$ to the product system, replacing
+derivatives by rational rows. After rotation this gives a
+row $b$ as on Plate 3. Its kernel contains the regular product.
+Plate 4 shows that the row vanishes identically. Thus the
+equation holds on \emph{all} the product solutions.
+
+\medskip
+The same argument for the scalar output itself gives zero
+kernel, since its row is nonzero. Its first $\D$ derivative rows
+are therefore invertible as a stack by Plate 3. They recover
+every formal vector from its scalar output and derivatives.
+Rotate back formally. At $\lambda$, remove
+$e^{\lambda t}t^{-n/2}$ from the $q_\lambda$ independent
+scalar series, where $n=\sum n_j$.
+
+\medskip
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \foreach \i in {0,1,2}{
+  \foreach \j in {0,1,2,3,4,5}{
+   \ifnum\j<\i
+    \node[secondary] at ({1.2+\j*1.02},{2.75-.76*\i}) {$0$};
+   \else
+    \ifnum\j=\i
+      \node[red] at ({1.2+\j*1.02},{2.75-.76*\i}) {$\bullet$};
+    \else
+      \node[cobalt] at ({1.2+\j*1.02},{2.75-.76*\i}) {$*$};
+    \fi
+   \fi}}
+ \foreach \j in {0,1,2,3,4,5}{\node at ({1.2+\j*1.02},3.53) {\ifnum\j=0 $1$\else $t^{-\j}$\fi};}
+ \foreach \i in {0,1,2}{
+  \node[right] at (7.43,{2.75-.76*\i}) {$\alpha_{\i}=-n/2-\i$};}
+\end{tikzpicture}
+\captionline{\kind{illustration}. Schematic elimination for three series. Each dot
+marks a first nonzero coefficient. Pivots may skip columns.
+The resulting leading exponents $\alpha$ are distinct.}
+\end{panel}\hfill
+\begin{panel}
+\sub{Count indicial roots}{local argument}
+At $\lambda>0$, let $b$ be the multiplicity of $\lambda$ in the top
+symbol of $L$. Conjugating by $e^{\lambda t}$ replaces
+$\partial_t$ by $\partial_t+\lambda$. Write the result as
+$\sum_k B_k(t)\partial_t^k$ and let
+$M=\max_{B_k\ne0}(\deg B_k-k)$.
+\[
+\begin{array}{ccc}
+ k & \deg B_k & \deg B_k-k\\ \hline
+ b & h_0 & h_0-b\\
+ k>b & \le h_0 & <h_0-b
+\end{array}
+\]
+\captionline{Exact degree bounds after conjugation. At degree $h_0$
+the translated symbol starts at derivative order $b$.
+Since $M\ge h_0-b$, only orders $k\le b$ can attain $M$.}
+\medskip
+
+The coefficient at power $t^{\alpha+M}$ on a series starting
+with $t^\alpha$ is its leading coefficient times
+\[
+ \sum_{\deg B_k-k=M} [t^{\deg B_k}]B_k\;
+                   \alpha(\alpha-1)\cdots(\alpha-k+1).
+\]
+This polynomial is nonzero by distinct falling-factorial degrees.
+It has degree at most $b$ and vanishes at the $q_\lambda$ distinct
+leading powers, so $b\ge q_\lambda$.
+Since $\lambda>0$, $\xi^d$ is a unit at $\lambda$ and squaring is
+locally invertible there. Thus $Q$ has multiplicity at least
+$q_\lambda$ at $\lambda^2$.
+
+\medskip
+For the cover walk we have $q_2=3$, so $(x-4)^3$ divides
+$Q(x)$. Counting all the roots gives degree at least eight.
+A real polynomial with $l$ nonzero terms has at most $l-1$
+positive roots counted with multiplicity by Rolle's theorem
+and induction. Apply this to a nonzero real or imaginary part
+of $Q$. Even with skipped shifts, nine terms are necessary.
+\end{panel}
+\takeaway{Every recurrence has $s\ge\deg Q\ge\sum_{\lambda>0}q_\lambda=(\D-q_0)/2$. Plate 2 gives equality for the shortest one.}
+
+\plate{7}{SPLITTING A PAIR}{Lengthen one step. How many shifts do we save?}
+{Point the step of length ten right. Replace $3$ by $a$ in $(3,1,1,1,10)$. Trace the two ways to reach $10$ as $a$ increases.}
+\begin{panel}
+\sub{Follow the two middle sums}{exact example}
+\begin{tikzpicture}[x=.71cm,y=1.6cm]
+ \foreach \x in {3,5,7,9,11,13,15,17}{
+  \draw[secondary!40] (\x,0) -- (\x,2.2);
+  \node[below] at (\x,0) {$\x$};}
+ \draw[axis](2.5,0)--(18,0) node[right] {$\lambda$};
+ \foreach \y/\a in {.6/3,2/4}{
+  \node[left] at (2.5,\y) {$a=\a$};
+  \foreach \k in {0,1,2,3}{
+   \fill[cobalt] ({10+\a+3-2*\k},\y) circle(2.7pt);
+   \draw[red,thick] ({10-\a+3-2*\k},\y) circle(5pt);
+  }}
+ \foreach \x in {4,6,8,10}{
+  \draw[red,dashed,->,shorten <=6pt,shorten >=6pt] (\x,.6)--(\x-1,2);}
+ \foreach \x in {10,12,14,16}{
+  \draw[cobalt,->,shorten <=6pt,shorten >=6pt] (\x,.6)--(\x+1,2);}
+ \node[below] at (10,.45) {$10$};
+\end{tikzpicture}
+\captionline{Each solid dot has first step $+a$. Each open ring has first step $-a$. The three unit steps add $3,1,-1$ or $-3$. Read from bottom to top.}
+\medskip
+
+On the lower row $10-3+3=10+3-3$. The upper row
+separates the two choices to $9$ and $11$. Since $10>a+3$
+throughout, all eight choices still have positive sum.
+\medskip
+
+At minimum width the corresponding factors change from
+\[
+ (x-100)^2\qquad\text{to}\qquad (x-81)(x-121).
+\]
+The six other roots move too.
+\end{panel}\hfill
+\begin{panel}
+\sub{Add the waves at $a=3$}{local argument}
+Section 5 gives the two waves of $J_0(wt)$. Reversing a sign
+multiplies the constant phase by $i$. The relative correction
+at order $1/t$ is $-i/(8w)$ for a positive step and $i/(8w)$
+for a negative one.
+\medskip
+
+Remove the common amplitude and phase at frequency 10.
+One reversal gives $i$, and three give $i^3=-i$.
+Multiply each by the sum of its relative corrections.
+\bigskip
+
+\begin{center}
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{c|cc}
+ reversed steps & constant & coefficient of $1/t$\\ \hline
+ $3$ & $\color{cobalt}i$ & $(-1/3+3+1/10)/8$\\
+ $1,1,1$ & $\color{red}-i$ & $-(1/3-3+1/10)/8$\\ \hline
+ combined & $0$ & $2/3$
+\end{tabular}
+\end{center}
+\medskip
+The two columns give a quick independence check. An identically
+zero combination would need equal weights to cancel the first column.
+With equal weights the second column forces both weights to vanish.
+Plate 6 now requires a double root.
+\end{panel}
+\takeaway{The first terms cancel at 10. Both factors survive, and both walks need nine terms.}
+\end{document}

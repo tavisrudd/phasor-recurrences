@@ -1,0 +1,557 @@
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\hypersetup{pdfsubject={Polynomial recurrences for weighted sums of squared multinomial coefficients},pdflang={en}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\D}{\partial_t}
+\title{Minimum Recurrence Width for the Moments of a Planar Walk with Prescribed Step Lengths}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove an exact formula for the minimum width of a polynomial recurrence
+for the moments of squared displacement in a planar walk with independent
+uniform directions. Group the steps of equal length. Count the choices
+of how many steps to reverse in each group that leave a positive signed
+sum. This count is the minimum width, even when several choices give
+the same sum. Each such choice forces a factor in the leading polynomial
+of every recurrence. To distinguish coincident sums we use continuation
+around zero in a Bessel system, where changing one sign still identifies
+the length that changed. The same count plus one gives the minimum number
+of terms, even if gaps between shifts are allowed.
+\end{abstract}
+
+\section{How much does a collision save?}\label{sec:width}
+
+Take steps of lengths $3,1,1,1,10$. Point them all to the right and
+reverse the step of length three, or reverse all three unit steps.
+Both walks end at 10. If the first length increases to four, the endpoints
+separate to 9 and 11. We ask whether the coincidence at 10 shortens
+a recurrence for the moments when the directions are random.
+
+Let $w_1,\dots,w_n>0$, $n\ge1$, and take independent angles $\theta_i$
+uniform on $[0,2\pi)$. Write
+\[
+ Z=\sum_{i=1}^n w_i\e^{\ii\theta_i},\qquad H=|Z|^2,\qquad M_m=\E H^m.
+\]
+In the expansion of $Z^m\overline Z^{\,m}$ the angle average retains
+precisely the terms with matching exponents on the two sides. Thus
+\begin{equation}\label{eq:multinomial}
+ M_m=\sum_{h_1+\cdots+h_n=m}\binom{m}{h_1,\ldots,h_n}^{\!2}
+              \prod_{i=1}^n w_i^{2h_i},\qquad h_i\ge0.
+\end{equation}
+We allow any recurrence
+\begin{equation}\label{eq:relation}
+ \sum_{j=0}^b P_j(m) M_{m+j}=0\qquad(m\text{ sufficiently large}),
+ \quad P_j\in\C[m],\quad P_0P_b\ne0.
+\end{equation}
+Its \emph{width} $b$ measures the distance between the extreme shifts.
+With $d=\max_j\deg P_j$, its \emph{leading polynomial} is
+$p(x)=\sum_{j=0}^b ([m^d]P_j(m))x^j$.
+
+Let $a_1,\ldots,a_s$ be the distinct lengths with multiplicities $n_1,\ldots,n_s$.
+For each integer vector $k$ with $0\le k_j\le n_j$ put
+\[
+ \lambda_k=\sum_j(n_j-2k_j)a_j,\qquad
+ q_\lambda=\#\{k:\lambda_k=\lambda\},\qquad D=\prod_j(n_j+1).
+\]
+Permuting equal steps preserves $k$. Reversing all signs exchanges
+$\lambda$ and $-\lambda$, so the number of vectors with positive sum is
+$r=(D-q_0)/2$.
+
+\begin{theorem}\label{thm:width}
+For all positive lengths the minimum width in \eqref{eq:relation} is $r$.
+Every leading polynomial is divisible by
+\begin{equation}\label{eq:forced}
+ P_*(x)=\prod_{\lambda>0,\ q_\lambda>0}(x-\lambda^2)^{q_\lambda}.
+\end{equation}
+At least $r+1$ of the $P_j$ have degree $d$. At width $r$ all have
+degree $d$ and $p$ is a scalar multiple of $P_*$.
+\end{theorem}
+
+For the opening example keep the longest step positive. The entries below
+are all the positive sums, one per vector.
+\[
+\begin{array}{c|rrrr}
+ &\multicolumn{4}{c}{\text{number of reversed unit steps}}\\
+ \text{signed first step}&0&1&2&3\\ \hline
+ +3 &16&14&12&\mathbf{10}\\
+ -3 &\mathbf{10}&8&6&4
+\end{array}
+\]
+The two bold entries force $(x-100)^2$. Changing 3 to 4 leaves the
+width at eight. A different example, $(1,1,2,2,4)$, has $D=18$ and
+$q_0=2$. Its positive sums with repetitions are $2,2,2,4,6,6,8,10$.
+Here even five distinct positive sums require nine terms.
+
+\paragraph{Why multiplicities survive.}
+The generating function with coefficients $M_m/(4^m(m!)^2)$ is a
+product of Bessel functions. On an oscillatory ray each factor admits
+two modes. Choosing their signs gives the sums $\lambda_k$ as frequencies.
+At a collision even the first terms of the Bessel product can cancel,
+as they do at 10. We shall force an equation for that one solution to
+hold separately on \emph{every} product of modes. The decisive observation
+is that the logarithm of continuation about zero changes at most one sign
+at a time. Its nonzero frequency differences $\pm2a_j$ still distinguish
+the groups. The independent series at each frequency then impose the
+multiplicity in \eqref{eq:forced}. Parity gives the matching construction.
+
+\paragraph{Earlier results.}
+Verrill \cite[\S3, Lemma~4 and Corollaries~5--6]{V} constructs recurrences
+for \eqref{eq:multinomial} by separating two parities, with parameters
+$\alpha_i=w_i^2$. The bound $2^{n-1}$ on width already suffices for
+distinct lengths without a zero sum. In \cite[Example~15]{V} a zero
+signed sum removes the last shift for a walk of three steps.
+For unit steps, \eqref{eq:forced} reduces to
+$\prod_{1\le j\le n,\ j\equiv n\ (2)}(x-j^2)$. Borwein, Straub, Wan
+and Zudilin \cite[\S2.1]{BSWZ} give this characteristic polynomial,
+and Dumitra\c{s}cu and Suciu \cite[Theorem~1 and \S6]{DS} establish
+minimal width $\lceil n/2\rceil$ in the equal-step case.
+
+The product count $D$ occurs in the differential equations for groups
+of equal masses in Mishnyakov, Morozov and Reva \cite[\S\S2.1--2.2]{MMR}.
+For moments of compactly supported distributions, Nguyen-Dang
+\cite[Proposition~2.1]{ND} forces a root of the leading polynomial at
+every nonzero point of the singular support. Here several vectors can
+give a single point. We prove the lower bound with all their multiplicities
+for the particular regular product and for every choice of the lengths.
+
+\section{The upper bound by parity}\label{sec:parity}
+
+Write $X=\Re Z$. Averaging over a common rotation and expanding the
+exponential give
+\begin{equation}\label{eq:bessel}
+ F(t)=\E\e^{tX}=\prod_j I_0(a_jt)^{n_j}
+     =\E I_0(t\sqrt H)=\sum_{m\ge0}\frac{M_m t^{2m}}{4^m(m!)^2},
+ \qquad I_0(t)=\sum_{m\ge0}\frac{t^{2m}}{4^m(m!)^2}.
+\end{equation}
+The series gives $y_j''+y_j'/t=a_j^2y_j$ for $y_j=I_0(a_jt)$.
+Use the $D$ coordinates
+\[
+ Y_k=\prod_j y_j^{n_j-k_j}(y_j'/a_j)^{k_j}.
+\]
+Here $k_j$ counts differentiated factors. Differentiating gives
+$Y'=(A_0+A_1/t)Y$, where $A_1$ is diagonal with entries $-|k|=-\sum_j k_j$,
+and
+\[
+ (A_0Y)_k=\sum_j a_j\big((n_j-k_j)Y_{k+e_j}+k_jY_{k-e_j}\big)
+\]
+with zero terms omitted. The constant matrix exchanges even and odd
+levels. Its eigenvalues, counted with multiplicity, are $\lambda_k$.
+Indeed, on one factor the constant matrix exchanges the coordinates
+with multiplier $a_j$, giving eigenvectors $(1,\pm1)^T$. Symmetrize
+products of these vectors within each group. The sum of the actions on
+individual factors acts diagonally in this basis with eigenvalue equal
+to the sum of their signed lengths.
+
+The rank of $A_0$ is $D-q_0$. Conjugating by the diagonal matrix with
+entries $\sqrt{\prod_j\binom{n_j}{k_j}}$ makes $A_0$ symmetric,
+so its two off-diagonal parity blocks have the same rank $r$.
+In $Y=\sum_{l\ge0}u_l t^l$ the vector $u_l$ has parity $l$ and
+\[
+ u_l=(lI-A_1)^{-1}A_0u_{l-1}\qquad(l>0).
+\]
+Consequently $v_m=A_0u_{2m}$ lies in a fixed $r$-dimensional space.
+Two applications of the formula express both $v_{m+1}$ and
+$[t^{2m+2}]F=(u_{2m+2})_0$ as rational linear functions of $v_m$.
+
+Take the $r+1$ outputs with moment indices $m+1,\ldots,m+r+1$. Their rows on
+this space are dependent over $\C(m)$. After multiplying through by
+$4^{m+1}((m+1)!)^2$, the remaining factorial ratios are rational in
+$m$. Clear denominators and translate the first surviving shift to zero.
+This yields \eqref{eq:relation} with $b\le r$.
+
+\section{Separating products with equal frequencies}\label{sec:separate}
+
+To prove a lower bound, consider the characteristic function
+$\phi(t)=F(\ii t)=\prod_j J_0(a_jt)^{n_j}$, with $J_0(z)=I_0(\ii z)$.
+On the positive real ray all oscillations have the same absolute size.
+This will let us turn a statement about expansions into an exact
+statement about solutions.
+
+\subsection{Two solutions for each length}
+
+\begin{lemma}\label{lem:pair}
+For $a>0$ the equation $y''+y'/t+a^2y=0$ has a conjugate pair of solutions
+with expansions on the positive ray
+\begin{equation}\label{eq:pair}
+ h_\pm(t)\sim t^{-1/2}\e^{\pm\ii at}
+ \left(1+\sum_{l\ge1}c_l^\pm t^{-l}\right),\qquad
+ c_1^\pm=\mp\frac{\ii}{8a}.
+\end{equation}
+They can be differentiated to all orders. In this basis continuation once
+counterclockwise around zero acts by $I+N_a$, where $N_a^2=0$ and both
+off-diagonal entries of $N_a$ are nonzero.
+\end{lemma}
+
+\begin{proof}
+For $u=\sqrt t\,y$ the equation becomes $u''+(a^2+1/(4t^2))u=0$.
+Solve
+\[
+ u(t)=\e^{\ii at}-\int_t^\infty
+  \frac{\sin(a(s-t))}{a}\frac{u(s)}{4s^2}\dd s.
+\]
+The integral operator has norm at most $1/(4aT)$ on bounded continuous
+functions on $[T,\infty)$. Take $T$ large. Differentiating the integral
+gives the equation and shows that $u-\e^{\ii at}$ and its first derivative
+tend to zero. Inserting $\e^{\ii at}\sum_{l=0}^L c_l^+t^{-l}$ with
+$c_0^+=1$ cancels successive terms by
+$2\ii al c_l^+=(l-1/2)^2 c_{l-1}^+$ for $l\ge1$.
+The residual and all its derivatives are $O(t^{-L-2})$.
+The error and its first derivative tend to zero, so variation of constants
+gives the same tail integral for the error with the residual as additional
+forcing. Its integral is $O(t^{-L-1})$. Applying the norm bound on
+$[t,\infty)$ and then differentiating the integral gives this estimate
+for both the error and its derivative. The equation gives the higher
+derivative bounds. Conjugation supplies the other solution. Their leading
+terms give a nonzero Wronskian.
+
+Near zero the regular solution $y_0=J_0(at)$ has value one. A second
+solution $y_0(t)\int^t \dd s/(s y_0(s)^2)$ gains $2\pi\ii y_0$
+around the loop. Thus the image and kernel of $N_a$ are both the line
+spanned by $y_0$. This real nonzero solution has two nonzero coordinates
+in the conjugate basis. Neither coordinate vector belongs to the kernel,
+and its image has both coordinates nonzero.
+\end{proof}
+
+\subsection{From asymptotic separation to an identity}
+
+Use the oscillatory first-order vectors $(y,y'/a)^T$.
+Take symmetric powers of degrees $n_j$ and their tensor product as in
+Section~\ref{sec:parity}, now with the sign change in the equation.
+Write $\Phi'=A(t)\Phi$ for the resulting fundamental matrix equation.
+The $k$th column of $\Phi$ uses $k_j$ copies of $h_-$ and $n_j-k_j$
+copies of $h_+$ in group $j$, averaged over permutations within the
+group. Its coordinate with no derivatives is the corresponding scalar
+product. By Lemma~\ref{lem:pair},
+\begin{equation}\label{eq:phi}
+ \Phi(t)=t^{-n/2}(U+O(t^{-1}))\,T(t),\qquad
+ T(u)=\diag_k(\e^{\ii\lambda_k u}).
+\end{equation}
+The matrix $U$ is invertible because it is induced by the bases
+$(1,\pm\ii)^T$. In particular both $\Phi$ and $\Phi^{-1}$ grow at most
+polynomially along this ray.
+
+Write $\phi=e\Phi c_*$, where $e$ selects the coordinate with no
+derivatives and $c_*\ne0$ is constant. Applying a rational differential
+operator to $e\Phi$ gives $b(t)\Phi$ for a rational row $b$, since
+$\Phi'=A\Phi$. If the operator annihilates $\phi$, then $c_*$ belongs
+to $V_b$, defined for every rational row $b$ by
+\[
+ V_b=\{c\in\C^D:b(t)\Phi(t)c=0\text{ identically on a tail of the ray}\}.
+\]
+The zeros here are identities of analytic functions. They persist on
+continuation along paths avoiding poles.
+
+\begin{lemma}\label{lem:separation}
+The space $V_b$ is invariant under continuation about zero and under
+every $T(u)$ for $u\in\R$. A scalar output $b\Phi c$ whose expansion
+vanishes to all orders at each frequency vanishes identically.
+\end{lemma}
+
+\begin{proof}
+Rationality gives the continuation assertion. For $c\in V_b$, write
+$c=\sum_\lambda c_\lambda$ according to equal frequencies in
+\eqref{eq:phi}. Divide the identity $b\Phi c=0$ by the highest power
+of $t$ in the expansions. The resulting finite exponential sum tends
+to zero. Multiply by
+$\e^{-\ii\lambda t}$ and average over $[T,2T]$. All other frequencies
+have averages tending to zero, so the coefficient at $\lambda$ vanishes.
+Descending through the powers of $t$ proves that each $b\Phi c_\lambda$
+vanishes to all orders, as do all its derivatives.
+
+It remains to rule out a nonzero remainder smaller than every inverse
+power. For $b\ne0$ form the rows
+\[
+ b_0=b,\qquad b_{j+1}=b_j'+b_jA.
+\]
+Let $B$ consist of the independent initial rows up to but excluding the
+first dependence over $\C(t)$. Then $(B\Phi)'=C(t)B\Phi$ for a rational
+square matrix $C$. Beyond its poles and those of the rows, uniqueness
+for this system gives
+\begin{equation}\label{eq:kernel}
+ \ker(B(t)\Phi(t))=V_b.
+\end{equation}
+Indeed the rows of $B\Phi c$ are consecutive derivatives of $b\Phi c$,
+and vanishing of this entire column at one point propagates to the ray.
+
+Choose a rational right inverse $R$ of $B$ using a nonzero maximal minor.
+For any constant vector $v$ with rapidly decreasing output and derivatives,
+\[
+ v-\Phi^{-1}RB\Phi v\in V_b,\qquad
+ \operatorname{dist}(v,V_b)\le
+ \|\Phi^{-1}R\|\,\|B\Phi v\|\longrightarrow0.
+\]
+The first factor grows at most polynomially, and the second decays faster
+than every power. Since $V_b$ is fixed and closed, $v\in V_b$.
+Apply this to each $c_\lambda$. By linearity
+$T(u)c=\sum_\lambda \e^{\ii\lambda u}c_\lambda\in V_b$ for all real $u$.
+The zero row needs no argument.
+\end{proof}
+
+\subsection{One loop distinguishes the individual lengths}
+
+The two entries equal to 10 in the opening example have different
+neighbours. Figure~\ref{fig:changes} shows how to use this difference.
+We will have a single operator mixing the changes along all edges.
+Conjugating by $T(u)$ sorts its terms by the change in frequency.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=2.45cm,y=1.35cm,>=Stealth,
+  mode/.style={draw,circle,minimum size=7.5mm,inner sep=1pt},
+  same/.style={mode,very thick,fill=black!9}]
+ \foreach \x/\a/\b in {0/16/10,1/14/8,2/12/6,3/10/4}{
+    \ifnum\a=10 \node[same] (t\x) at (\x,1) {$\a$};
+    \else \node[mode] (t\x) at (\x,1) {$\a$};\fi
+    \ifnum\b=10 \node[same] (b\x) at (\x,0) {$\b$};
+    \else \node[mode] (b\x) at (\x,0) {$\b$};\fi
+    \draw[->,dashed] (t\x) -- (b\x);
+ }
+ \foreach \x/\y in {0/1,1/2,2/3}{
+    \draw[->] (t\x) -- node[above,font=\small] {$-2$} (t\y);
+    \draw[->] (b\x) -- (b\y);
+ }
+ \node[anchor=west,font=\small] at (3.25,.5) {$-6$};
+\end{tikzpicture}
+\caption{Keep the step of length ten positive. Each circle gives a signed
+sum. One more negative unit step moves right, one negative step of length
+three moves down. Of the two heavy circles, only the upper one admits
+a downward move and only the lower one admits a rightward move.
+The reverse moves have opposite frequency changes.}
+\label{fig:changes}
+\end{figure}
+
+\begin{proposition}\label{prop:modes}
+The minimum differential order of $\phi$ over $\C(t)$ is $D$. Every
+rational linear differential operator annihilating $\phi$ annihilates
+all $D$ scalar products above. At each frequency their formal expansions
+are linearly independent over $\C$.
+\end{proposition}
+
+\begin{proof}
+We first show that a nonzero $V_b$ must be the entire coefficient space.
+Use the basis $f_k$ of that space corresponding to the columns of $\Phi$.
+Define the operators that change one sign by
+\[
+ E_j f_k=k_j f_{k-e_j},\qquad
+ L_j f_k=(n_j-k_j) f_{k+e_j},
+\]
+omitting terms with zero coefficient.
+
+The logarithm of the loop on this space is the sum of the single-factor
+operators $N_{a_j}$ over all copies, restricted to symmetric tensors.
+Indeed $I+N_a=\exp N_a$, and the operators on different copies commute.
+Their sum $N$ is nilpotent, so the logarithm is a polynomial in the loop.
+By Lemma~\ref{lem:separation}, $V_b$ is invariant under $T(u)NT(-u)$.
+In the indicated basis this conjugate has the form
+\begin{equation}\label{eq:conjugate}
+ N_{\rm diag}+\sum_{j=1}^s
+ \big(\alpha_j\e^{2\ii a_j u}E_j+\beta_j\e^{-2\ii a_j u}L_j\big).
+\end{equation}
+Here $\alpha_j,\beta_j$ are the nonzero off-diagonal entries from
+Lemma~\ref{lem:pair}. For example, decreasing $k_j$ by one adds $2a_j$
+to $\lambda_k$, irrespective of every other coordinate.
+
+The frequencies $0,\pm2a_1,\ldots,\pm2a_s$ are distinct. Apply
+\eqref{eq:conjugate} to a vector in $V_b$ and project to $\C^D/V_b$.
+Independence of the exponentials shows that each $E_j$ and each $L_j$
+preserves $V_b$. Their commutators $[E_j,L_j]$ are diagonal with entries
+$n_j-2k_j$. The joint eigenvalues distinguish every $k$. Interpolating
+in each commutator gives the projections onto the individual coordinate
+lines. A nonzero vector in $V_b$ therefore puts some $f_k$ in $V_b$.
+Successive changes of one sign reach every other basis vector.
+
+Let $e$ select the coordinate with no derivatives. Since $\Phi$ is
+invertible, $V_b=\C^D$ forces $b=0$. Thus $V_e=0$. The derivative rows
+built from $e$ in \eqref{eq:kernel} have rank $D$, giving an equation of
+order $D$ for every scalar output of $e\Phi$. If any rational operator
+annihilates $\phi$, applying it to $e\Phi$ gives a row $b\Phi$ with
+$V_b\ne0$, since $\phi$ is a nonzero constant combination of the columns.
+Thus $b=0$, and the operator annihilates all of them. The first $D$
+derivative rows are independent, so no lower order suffices.
+Finally any formal relation among outputs at one frequency would put
+its coefficient vector in $V_e$ by Lemma~\ref{lem:separation}.
+\end{proof}
+
+\section{Reading multiplicities from shifts}\label{sec:lower}
+
+To pass from $\phi$ to $F$ substitute $t\mapsto-\ii t$ in the
+\emph{formal} expansions and transform the operator by the chain rule.
+An operator annihilating $F$ pulls back to one annihilating $\phi$.
+By Proposition~\ref{prop:modes} the transformed series therefore give
+$q_\lambda$ independent formal solutions at each exponential
+$\e^{\lambda t}$ for the original operator on $F$. The substitution is
+invertible on formal series with the common power $t^{-n/2}$.
+No asymptotic estimate on a rotated ray is required.
+
+\subsection{The operator of a recurrence}
+
+An eventual relation \eqref{eq:relation} holds in fact for every $m\ge0$.
+To see this, let $\mu$ be the law of $H$ and $E=x\partial_x$.
+The law has compact support and no atom at zero, since conditioning on
+all angles except one leaves at most one cancelling direction. On a
+compact interval containing zero and the support, the functional
+\[
+ \mathcal L(f)=\sum_{j=0}^b\int x^jP_j(E)f(x)\dd\mu(x)
+\]
+is continuous in the $C^d$ norm and vanishes on $x^M$ times polynomials
+for some $M$. Polynomials are dense in this norm by uniform approximation
+of the highest derivative and integration with the lower initial values
+fixed. Thus $\mathcal L$ vanishes on smooth functions zero near zero.
+Choose a smooth compactly supported cutoff $\chi$ equal to one near zero.
+For smooth $f$,
+$\mathcal L(f)=\mathcal L(\chi(x/\epsilon)f)$.
+All Euler derivatives through order $d$ of this product are uniformly
+bounded on a shrinking support, because $E$ commutes with dilations.
+The right side tends to zero. Take $f(x)=x^m$.
+
+Write $\Theta=t\D$. By \eqref{eq:bessel}, the operator
+\begin{equation}\label{eq:operator}
+ L=\sum_{j=0}^b t^{2(b-j)}P_j(\Theta/2-j)
+                   \prod_{l=0}^{j-1}(\Theta-2l)^2
+\end{equation}
+annihilates $F$. Indeed, the $j$th summand at degree $2(m+b)$ uses
+the coefficient of degree $2(m+j)$ and multiplies it by
+$P_j(m)4^j((m+j)!/m!)^2$. The sum is \eqref{eq:relation} divided by
+$4^m(m!)^2$. Lower powers vanish because the product kills input
+degrees $0,2,\ldots,2j-2$.
+
+Move derivatives to the right. The coefficient of $t^{2b+d}$ in
+$L$ is the polynomial in $\D$ with symbol
+\begin{equation}\label{eq:symbol}
+ A(\xi)=2^{-d}\xi^d p(\xi^2).
+\end{equation}
+Indeed $\Theta^h$ starts with $t^h\D^h$, and every commutation lowers
+the power of $t$. Since $p\ne0$ this is the highest power present.
+
+\subsection{Counting independent series}
+
+\begin{lemma}\label{lem:indicial}
+Let $\sum_{i=0}^m t^i A_i(\D)$ be a polynomial differential operator
+with $A_m\ne0$. If it has $q$ linearly independent formal solutions
+in $\e^{\lambda t}t^\gamma\C[[t^{-1}]]$, then
+$\ord_\lambda A_m\ge q$.
+\end{lemma}
+
+\begin{proof}
+Conjugate away $\e^{\lambda t}$ by replacing $\D$ with $\D+\lambda$.
+Let $u=\ord_\lambda A_m$. Among the remaining monomials
+$t^i\D^j$ maximize $i-j$, say at value $h$. The term $t^m\D^u$
+shows $h\ge m-u$. Every maximizing term therefore has $j\le u$.
+Acting on $t^\alpha$, those terms give the coefficient of $t^{\alpha+h}$,
+a polynomial in $\alpha$ of degree at most $u$. It is nonzero because
+the contributing falling factorials have distinct degrees.
+
+Every leading power $\alpha$ of a solution after conjugation must be
+a root of this polynomial. Lower powers in that solution cannot
+contribute to $t^{\alpha+h}$. Elimination gives $q$ distinct leading
+powers: select the earliest nonzero coefficient in the series space,
+then pass to its kernel, which has codimension one, and repeat.
+Hence $q\le u$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:width}]
+Apply Lemma~\ref{lem:indicial} to \eqref{eq:operator} with
+$\gamma=-n/2$. For $\lambda>0$, \eqref{eq:symbol} has the same
+multiplicity at $\lambda$ as $p$ at $\lambda^2$. The independent
+series force \eqref{eq:forced} to divide $p$. Hence $b\ge\deg p\ge r$,
+and Section~\ref{sec:parity} supplies equality for some recurrence.
+
+A real polynomial with $h$ nonzero coefficients has at most $h-1$
+positive roots counted with multiplicity. Divide out the lowest power
+and apply Rolle's theorem inductively to the derivative. For complex
+coefficients take a nonzero real or imaginary part, which retains the
+real roots with at least their multiplicities. Thus $p$ has at least
+$r+1$ terms. At width $r$ divisibility gives the asserted proportionality.
+\end{proof}
+
+At zero the same argument gives $d+2\ord_0 p\ge q_0$.
+A zero sum may therefore constrain the degree even though it contributes
+nothing to the minimum width.
+
+\section{A cancellation at the doubled root}\label{sec:cancel}
+
+Return to $(3,1,1,1,10)$. To see why the first asymptotic term misses
+the collision, we need the relative phases of the two modes in $J_0(at)$.
+They follow from the elementary integral
+\[
+ J_0(at)=\frac1\pi\int_{-1}^1 \frac{\e^{\ii atx}}{\sqrt{1-x^2}}\dd x.
+\]
+Near $x=1$ put $v=1-x$ and insert a smooth cutoff equal to one near
+the endpoint. Replace the cutoff times $(2v-v^2)^{-1/2}$ by
+$\e^{-v}/\sqrt{2v}$ on $v>0$. The difference is $O(\sqrt v)$ at zero
+and has integrable derivative, so integration by parts costs $O(t^{-1})$
+in the integral. The replacement contributes
+$\e^{\ii at}(1+\ii at)^{-1/2}/\sqrt{2\pi}$ by the gamma integral.
+The opposite endpoint gives its conjugate, and the smooth interior
+is $O(t^{-1})$. Matching the two leading oscillations with
+\eqref{eq:pair} therefore gives the exact coefficients
+$\e^{\mp\ii\pi/4}/\sqrt{2\pi a}$ of $h_\pm$.
+
+After removing the common positive amplitude, $t^{-5/2}$,
+$\e^{10\ii t}$ and the phase $\e^{-5\ii\pi/4}$, the two contributions
+at frequency 10 have the following first terms.
+\[
+\begin{array}{c|cc}
+ \text{reversed steps} & 1 & t^{-1}\\ \hline
+ 3 & \ii & (-1/3+3+1/10)/8\\
+ 1,1,1 & -\ii & -(1/3-3+1/10)/8\\ \hline
+ \text{sum} & 0 & 2/3
+\end{array}
+\]
+One reversal multiplies the phase by $\ii$, and each signed step
+contributes $\mp\ii/(8a)$ to the relative correction. The first
+coefficient disappears. The two series remain independent, and every
+minimum-width recurrence retains both copies of $x-100$.
+
+\input{disclosure}
+\begin{thebibliography}{9}
+\bibitem{BSWZ}
+J. M. Borwein, A. Straub, J. Wan and W. Zudilin,
+\emph{Densities of short uniform random walks},
+\href{https://doi.org/10.4153/CJM-2011-079-2}{Canad. J. Math. \textbf{64}
+(2012), 961--990}.
+
+\bibitem{DS}
+D. Dumitra\c{s}cu and L. Suciu,
+\emph{On the irreducibility of the differential operators associated to
+random walks in the standard Euclidean lattice},
+\href{https://arxiv.org/abs/2607.25160}{arXiv:2607.25160}.
+
+\bibitem{MMR}
+V. Mishnyakov, A. Morozov and M. Reva,
+\emph{On factorization hierarchy of equations for banana Feynman integrals},
+\href{https://doi.org/10.1016/j.nuclphysb.2024.116746}{Nucl. Phys. B
+\textbf{1010} (2025), 116746}.
+
+\bibitem{ND}
+K.-H. Nguyen-Dang, \emph{Minimal recurrences for binomial power sums},
+\href{https://hexagonmath.org/pdf/2611.00019v1}{Hexagon 2611.00019v1}.
+
+\bibitem{V}
+H. A. Verrill, \emph{Sums of squares of binomial coefficients, with
+applications to Picard--Fuchs equations},
+\href{https://arxiv.org/abs/math/0407327}{arXiv:math/0407327}.
+\end{thebibliography}
+\end{document}

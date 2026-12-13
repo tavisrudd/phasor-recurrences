@@ -1,0 +1,24 @@
+{
+  "title": "Minimum Recurrence Width for the Moments of a Planar Walk with Prescribed Step Lengths",
+  "description": "We prove an exact formula for the minimum width of a polynomial recurrence for the moments of squared displacement in a planar walk with independent uniform directions. Group the steps of equal length. Count the choices of how many steps to reverse in each group that leave a positive signed sum. This count is the minimum width, even when several choices give the same sum. Each such choice forces a factor in the leading polynomial of every recurrence. To distinguish coincident sums we use continuation around zero in a Bessel system, where changing one sign still identifies the length that changed. The same count plus one gives the minimum number of terms, even if gaps between shifts are allowed.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "planar random walks",
+    "polynomial recurrences",
+    "Bessel functions",
+    "signed sums",
+    "moments",
+    "monodromy"
+  ],
+  "notes": "Correspondence: tavis@damnsimple.com"
+}
