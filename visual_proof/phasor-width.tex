@@ -7,7 +7,7 @@
 \usepackage{amsmath,stix2,plex-mono,microtype,tikz}
 \usetikzlibrary{arrows.meta}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdflang={en},pdftitle={How many moments does a recurrence need?},
+\hypersetup{pdflang={en},pdftitle={Recurrence widths for planar walk moments},
  pdfauthor={Tavis Rudd},pdfsubject={Visual guide to Minimum Recurrence Width for the Moments of a Planar Walk with Prescribed Step Lengths}}
 \definecolor{ink}{HTML}{282820}
 \definecolor{cobalt}{HTML}{254C87}
@@ -50,7 +50,7 @@
 \mono{VISUAL GUIDE / PLANAR WALKS}\par
 \vfill
 \begin{minipage}[c]{.455\linewidth}
- {\sz{35}{40}How many moments\\does a recurrence need?\par}
+ {\sz{35}{40}Recurrence widths for\\planar walk moments\par}
  \vspace{14pt}
  {\sz{15}{19}A visual guide to the proof\par}
  \vspace{28pt}
@@ -87,7 +87,7 @@
 \vfill\ruleline\vspace{10pt}
 \href{https://github.com/tavisrudd/phasor-recurrences}{\mono{github.com/tavisrudd/phasor-recurrences}}\hfill\mono{A visual guide in seven plates}
 
-\plate{1}{COLLISIONS}{Why do five frequencies count as eight?}
+\plate{1}{COLLISIONS}{Both walks have minimum recurrence width eight}
 {Equal weights first group the sign choices. Different occupations can then land at the same signed sum.}
 \begin{panel}
 \sub{Count minus signs at each length}{exact example}
@@ -140,7 +140,7 @@ different choices in the stack survive in the scalar equation.
 \end{panel}
 \takeaway{Both walks have minimum width eight. Count every marker above a positive frequency.}
 
-\plate{2}{PARITY}{How parity gives an upper bound}
+\plate{2}{PARITY}{The rank of either parity map bounds the minimum recurrence width}
 {The Taylor coefficients alternate parity, so we can store the state immediately after the even-to-odd map.}
 \begin{panel}
 \sub{Two maps alternate}{local argument}
@@ -206,7 +206,7 @@ rational in $m$, so the width is unchanged.
 \end{panel}
 \takeaway{The rank of either map gives a recurrence of width at most $(\D-q_0)/2$.}
 
-\plate{3}{SEPARATION}{How can a scalar equation see all the modes?}
+\plate{3}{SEPARATION}{Every rational relation splits by frequency}
 {The recurrence acts on a single product of Bessel functions. We need to show that the same equation holds for every product of the given degrees.}
 \begin{panel}
 \sub{Look along the real ray}{from the paper}
@@ -283,7 +283,7 @@ The distance on the left is constant, so $c_\lambda\in V$.
 \end{panel}
 \takeaway{Every rational relation splits by frequency. We can multiply each component by $e^{i\lambda u}$ and keep the relation.}
 
-\plate{4}{ONE LOOP}{Separate the steps even when their sums coincide}
+\plate{4}{ONE LOOP}{An equation for the regular product holds on every mode}
 {One loop around zero mixes the two choices at each step length. Watch how a single change moves the frequency.}
 \begin{panel}
 \sub{One change per term}{local argument}
@@ -363,7 +363,7 @@ all nodes, so a nonzero $V$ contains the whole space.
 \end{panel}
 \takeaway{An equation for the regular product holds on all $\D$ modes. Rotating back gives the same conclusion for $F$.}
 
-\plate{5}{LEADING SYMBOL}{How does a shift become a polynomial root?}
+\plate{5}{LEADING SYMBOL}{A recurrence of width $s$ gives a nonzero polynomial of degree at most $s$}
 {Turn a shift in the moment index into a differential operator on the Bessel generating function.}
 \begin{panel}
 \sub{Translate the shifts}{local argument}
@@ -415,7 +415,7 @@ each squared frequency must occur as a root.}
 \end{panel}
 \takeaway{A width-$s$ recurrence gives a nonzero polynomial $Q$ of degree at most $s$ in the squared frequency.}
 
-\plate{6}{MULTIPLICITY}{Why a single frequency can force a triple root}
+\plate{6}{MULTIPLICITY}{Modes at the same positive frequency force a repeated root}
 {When several solutions share an exponential, their distinct leading powers force a repeated root.}
 \begin{panel}
 \sub{Count modes (Section 3.3)}{from the paper}
@@ -497,7 +497,7 @@ of $Q$. Even with skipped shifts, nine terms are necessary.
 \end{panel}
 \takeaway{Every recurrence has $s\ge\deg Q\ge\sum_{\lambda>0}q_\lambda=(\D-q_0)/2$. Plate 2 gives equality for the shortest one.}
 
-\plate{7}{SPLITTING A PAIR}{Lengthen one step. How many shifts do we save?}
+\plate{7}{SPLITTING A PAIR}{Lengthening one step from three to four still requires nine terms}
 {Point the step of length ten right. Replace $3$ by $a$ in $(3,1,1,1,10)$. Trace the two ways to reach $10$ as $a$ increases.}
 \begin{panel}
 \sub{Follow the two middle sums}{exact example}
