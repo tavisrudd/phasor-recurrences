@@ -1,5 +1,5 @@
 {
-  "content_sha256": "aa6d31c99607d79baf6a6c4cb7a6b1449e7f269278f7d04ae2bbdde6c8aace3f",
+  "content_sha256": "884a758f6e6f6febc89ff11dcd54c07a78b9a0070421b227de968844f9139884",
   "excluded_path_count": 0,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -52,7 +52,7 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "b7657012e3301886d4e0342ee19ab993f847b02b914059f8f264b3ce8d7b3aa3",
+      "sha256": "5f5a7a2772b8d3d5d2561086dc483fa5ff31b77b93405313a3cd918240f9bbf6",
       "source_blob": null
     },
     {
@@ -119,13 +119,13 @@
       "source_blob": "cdd46378284d1335d7012f1c4cf7dc3d03e24ae3"
     },
     {
-      "bytes": 162706,
+      "bytes": 162971,
       "mode": "100644",
       "path": "visual_proof/pages/page-1.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "2e921284269954cf0d81ca8e055c02a4ded7364ceb43cb0de77bb471ef973328",
-      "source_blob": "ea6931929cbed219b10c5bd105c408a5069c383c"
+      "sha256": "c5320fdbaf67f2649bcfd8fa2e0887b60f75cb25f6e97ec4a2754f49d366a066",
+      "source_blob": "c175bbc9e855c24cf158e4908f9d9cb5a31649ed"
     },
     {
       "bytes": 329607,
@@ -191,22 +191,22 @@
       "source_blob": "4565f2e751eda181f8dbfaecd90fa59edacf1427"
     },
     {
-      "bytes": 718941,
+      "bytes": 718925,
       "mode": "100644",
       "path": "visual_proof/phasor-width.pdf",
       "rewrites": [],
       "role": "release-output",
-      "sha256": "a9f05f2cb8541067a3271580585a2c41f2a2c56b6ac18f2f98e0c130536d69e9",
-      "source_blob": "d3931f488f83e2f4cb6afe86c22835b08a4f7a59"
+      "sha256": "7d67c986a923e7ae96337d49aed7dc6d637f906c2be756360afff0913c0e8af0",
+      "source_blob": "9b5909e8f5a52c9de9d5a54dbb009cc336c3033f"
     },
     {
-      "bytes": 24506,
+      "bytes": 24516,
       "mode": "100644",
       "path": "visual_proof/phasor-width.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "4725fecdad34a77cb8e69d8a63f969ba2dfaf7cf6638bc1418d2f97c8df6bcde",
-      "source_blob": "dfd6ef70049fa9ef507f9b6684c106bae7e5109d"
+      "sha256": "4386aece3ae0b8a1abb40becd6f3e148833d9fa6fe5f6bcdfd6ff55eecadc6ed",
+      "source_blob": "ae911c92c159192e95b866da07ecaaa4867475d8"
     }
   ],
   "github": "tavisrudd/phasor-recurrences",
