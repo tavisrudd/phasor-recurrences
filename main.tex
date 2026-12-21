@@ -25,6 +25,7 @@
 \title{Minimum Recurrence Width for the Moments of a Planar Walk with Prescribed Step Lengths}
 \author{Tavis Rudd}
 \date{December 2026}
+\input{reader-annotations}
 \begin{document}
 \maketitle
 
@@ -41,7 +42,7 @@ the length that changed. The same count plus one gives the minimum number
 of terms, even if gaps between shifts are allowed.
 \end{abstract}
 
-\section{How much does a collision save?}\label{sec:width}
+\section{How much does a collision save?}\label{sec:width}\ReaderFocus{thm:width}\ReaderCites{V,BSWZ,DS,MMR,ND}
 
 Take steps of lengths $3,1,1,1,10$. Point them all to the right and
 reverse the step of length three, or reverse all three unit steps.
@@ -87,7 +88,7 @@ Every leading polynomial is divisible by
 \end{equation}
 At least $r+1$ of the $P_j$ have degree $d$. At width $r$ all have
 degree $d$ and $p$ is a scalar multiple of $P_*$.
-\end{theorem}
+\end{theorem}\uses{prop:modes,lem:indicial,sec:parity}\ReaderPlate{1}\ReaderInteractive{collision}
 
 For the opening example keep the longest step positive. The entries below
 are all the positive sums, one per vector.
@@ -136,7 +137,7 @@ every nonzero point of the singular support. Here several vectors can
 give a single point. We prove the lower bound with all their multiplicities
 for the particular regular product and for every choice of the lengths.
 
-\section{The upper bound by parity}\label{sec:parity}
+\section{The upper bound by parity}\label{sec:parity}\ReaderPlate{2}
 
 Write $X=\Re Z$. Averaging over a common rotation and expanding the
 exponential give
@@ -267,7 +268,7 @@ continuation along paths avoiding poles.
 The space $V_b$ is invariant under continuation about zero and under
 every $T(u)$ for $u\in\R$. A scalar output $b\Phi c$ whose expansion
 vanishes to all orders at each frequency vanishes identically.
-\end{lemma}
+\end{lemma}\uses{lem:pair}\ReaderPlate{3}
 
 \begin{proof}
 Rationality gives the continuation assertion. For $c\in V_b$, write
@@ -347,7 +348,7 @@ The minimum differential order of $\phi$ over $\C(t)$ is $D$. Every
 rational linear differential operator annihilating $\phi$ annihilates
 all $D$ scalar products above. At each frequency their formal expansions
 are linearly independent over $\C$.
-\end{proposition}
+\end{proposition}\uses{lem:pair,lem:separation}\ReaderPlate{4}
 
 \begin{proof}
 We first show that a nonzero $V_b$ must be the entire coefficient space.
@@ -394,7 +395,7 @@ Finally any formal relation among outputs at one frequency would put
 its coefficient vector in $V_e$ by Lemma~\ref{lem:separation}.
 \end{proof}
 
-\section{Reading multiplicities from shifts}\label{sec:lower}
+\section{Reading multiplicities from shifts}\label{sec:lower}\ReaderPlate{5}
 
 To pass from $\phi$ to $F$ substitute $t\mapsto-\ii t$ in the
 \emph{formal} expansions and transform the operator by the chain rule.
@@ -452,7 +453,7 @@ Let $\sum_{i=0}^m t^i A_i(\D)$ be a polynomial differential operator
 with $A_m\ne0$. If it has $q$ linearly independent formal solutions
 in $\e^{\lambda t}t^\gamma\C[[t^{-1}]]$, then
 $\ord_\lambda A_m\ge q$.
-\end{lemma}
+\end{lemma}\ReaderPlate{6}
 
 \begin{proof}
 Conjugate away $\e^{\lambda t}$ by replacing $\D$ with $\D+\lambda$.
@@ -490,7 +491,7 @@ At zero the same argument gives $d+2\ord_0 p\ge q_0$.
 A zero sum may therefore constrain the degree even though it contributes
 nothing to the minimum width.
 
-\section{A cancellation at the doubled root}\label{sec:cancel}
+\section{A cancellation at the doubled root}\label{sec:cancel}\ReaderPlate{7}
 
 Return to $(3,1,1,1,10)$. To see why the first asymptotic term misses
 the collision, we need the relative phases of the two modes in $J_0(at)$.

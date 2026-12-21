@@ -1,0 +1,807 @@
+% sec:width
+\ReaderSymbol{sec:width}{Z}
+  {Walk endpoint}{Complex random variable}
+  {Sum of the steps with lengths $w_i$ and independent uniform directions $\theta_i$.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{w_i}
+  {Step length}{Positive real}
+  {Length of the individual step indexed by $i$.}
+  {}
+  {sec:width}
+\ReaderAlias{sec:width}{w_i}{w_1,w_n}
+\ReaderSymbol{sec:width}{n}
+  {Number of steps}{Positive integer}
+  {Total count of steps, including repetitions of a length.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{\theta_i}
+  {Direction}{Random angle}
+  {Angle of step $i$, uniform on $[0,2\pi)$ and independent of all other angles.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{\pi}
+  {Pi}{Constant}
+  {Half a full turn in radians.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{\ii}
+  {Imaginary unit}{Complex number}
+  {The unit with square $-1$ used in the complex exponential.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{\e}
+  {Exponential base}{Constant}
+  {Base of the natural logarithm.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{i}
+  {Step index}{Integer}
+  {Selects one of the $n$ individual steps.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{H}
+  {Squared displacement}{Random variable}
+  {The squared modulus $|Z|^2$ of the walk endpoint.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{M_m}
+  {Moment}{Real number}
+  {Mean of $H^m$ over all directions of the walk.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{M_{m+j}}
+  {Shifted moment}{Real number}
+  {The moment of order $m+j$ in the recurrence.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{\E}
+  {Expectation}{Operator}
+  {Average over the random directions.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{m}
+  {Moment index}{Nonnegative integer}
+  {Order of a moment. The relation is initially required only for sufficiently large indices.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{h_i}
+  {Multinomial index}{Nonnegative integer}
+  {Exponent of step $i$ in each of the two matching terms after averaging. The exponents sum to $m$.}
+  {}
+  {sec:width}
+\ReaderAlias{sec:width}{h_i}{h_1,h_n}
+\ReaderSymbol{sec:width}{j}
+  {Summation index}{Integer}
+  {Indexes shifts from $0$ to $b$ in the recurrence and distinct lengths from $1$ to $s$ in the signed sums.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{P_j}
+  {Recurrence coefficient}{Polynomial}
+  {Polynomial in $m$ multiplying $M_{m+j}$. Interior coefficients may vanish.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{P_0}
+  {First coefficient}{Nonzero polynomial}
+  {Coefficient of the unshifted moment.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{P_b}
+  {Last coefficient}{Nonzero polynomial}
+  {Coefficient of the most shifted moment.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{b}
+  {Width}{Integer}
+  {Distance from the first shift to the last shift with nonzero coefficient.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{\C}
+  {Complex numbers}{Field}
+  {Coefficient field for the polynomials.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{d}
+  {Maximum degree}{Nonnegative integer}
+  {Largest degree in $m$ among the recurrence coefficients.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{p}
+  {Leading polynomial}{Polynomial}
+  {Its coefficient of $x^j$ is the coefficient of $m^d$ in $P_j$.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{x}
+  {Polynomial variable}{Indeterminate}
+  {Its exponent records the shift of a moment.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{a_j}
+  {Group length}{Positive real}
+  {Common length of the steps in group $j$. Different groups have different lengths.}
+  {}
+  {sec:width}
+\ReaderAlias{sec:width}{a_j}{a_1,a_s}
+\ReaderSymbol{sec:width}{n_j}
+  {Multiplicity}{Positive integer}
+  {Number of steps of length $a_j$.}
+  {}
+  {sec:width}
+\ReaderAlias{sec:width}{n_j}{n_1,n_s}
+\ReaderSymbol{sec:width}{k}
+  {Reversal counts}{Integer vector}
+  {One count $k_j$ per group. Permuting equal steps preserves this vector.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{k_j}
+  {Group count}{Integer}
+  {Number of reversed steps in group $j$, between zero and $n_j$.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{\lambda_k}
+  {Signed sum}{Real number}
+  {Sum of the lengths after reversing the counts specified by $k$.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{\lambda}
+  {Frequency}{Real number}
+  {Possible value of a signed sum. Several vectors can give the same frequency.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{q_\lambda}
+  {Frequency multiplicity}{Integer}
+  {Number of vectors $k$ with signed sum $\lambda$.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{q_0}
+  {Zero multiplicity}{Integer}
+  {Number of vectors whose signed sum is zero. They contribute nothing to the width.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{D}
+  {Total choices}{Positive integer}
+  {The product of $n_j+1$ over groups. Each factor counts possible values of $k_j$.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{r}
+  {Minimum width}{Positive integer}
+  {Number of vectors with positive signed sum, equal to $(D-q_0)/2$ by sign reversal.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{P_*}
+  {Forced polynomial}{Monic polynomial}
+  {Each choice with positive signed sum contributes one factor $x-\lambda_k^2$. The theorem forces their product to divide $p$.}
+  {}
+  {sec:width}
+\ReaderSymbol{sec:width}{\alpha_i}
+  {Squared length}{Positive real}
+  {Parameter $w_i^2$ in the comparison with Verrill.}
+  {}
+  {sec:width}
+% sec:parity
+\ReaderUse{sec:parity}{sec:width}{Z}
+\ReaderUse{sec:parity}{sec:width}{\E}
+\ReaderUse{sec:parity}{sec:width}{\e}
+\ReaderUse{sec:parity}{sec:width}{H}
+\ReaderUse{sec:parity}{sec:width}{M_m}
+\ReaderUse{sec:parity}{sec:width}{m}
+\ReaderUse{sec:parity}{sec:width}{D}
+\ReaderUse{sec:parity}{sec:width}{a_j}
+\ReaderUse{sec:parity}{sec:width}{n_j}
+\ReaderUse{sec:parity}{sec:width}{\lambda_k}
+\ReaderUse{sec:parity}{sec:width}{q_0}
+\ReaderUse{sec:parity}{sec:width}{r}
+\ReaderUse{sec:parity}{sec:width}{\C}
+\ReaderSymbol{sec:parity}{X}
+  {Projected endpoint}{Real random variable}
+  {Real part of $Z$, the displacement along a fixed axis.}
+  {}
+  {sec:parity}
+\ReaderSymbol{sec:parity}{F}
+  {Moment generating function}{Entire function}
+  {Expectation of $\mathrm e^{tX}$. Its even coefficients encode the moments of $H$.}
+  {}
+  {sec:parity}
+\ReaderSymbol{sec:parity}{t}
+  {Function variable}{Scalar}
+  {Argument of the generating function and independent variable of the Bessel system.}
+  {}
+  {sec:parity}
+\ReaderSymbol{sec:parity}{I_0}
+  {Modified Bessel function}{Entire function}
+  {Order zero solution given by the series in the generating function identity.}
+  {}
+  {sec:parity}
+\ReaderSymbol{sec:parity}{Y}
+  {Bessel product vector}{Vector}
+  {The $D$ products of undifferentiated and normalized differentiated Bessel factors.}
+  {}
+  {sec:parity}
+\ReaderSymbol{sec:parity}{Y_k}
+  {Product coordinate}{Function}
+  {In group $j$ this product uses $k_j$ copies of $y_j'/a_j$ and the remaining copies of $y_j$.}
+  {}
+  {sec:parity}
+\ReaderSymbol{sec:parity}{y_j}
+  {Group factor}{Function}
+  {Modified Bessel function $I_0(a_jt)$.}
+  {}
+  {sec:parity}
+\ReaderSymbol{sec:parity}{k}
+  {Derivative counts}{Integer vector}
+  {Counts differentiated factors in each product coordinate.}
+  {}
+  {sec:parity}
+\ReaderSymbol{sec:parity}{k_j}
+  {Derivative count}{Integer}
+  {Number of differentiated factors from group $j$.}
+  {}
+  {sec:parity}
+\ReaderSymbol{sec:parity}{j}
+  {Group index}{Integer}
+  {Selects a distinct length and the factors of that length.}
+  {}
+  {sec:parity}
+\ReaderSymbol{sec:parity}{A_0}
+  {Parity exchange}{Matrix}
+  {Constant part of the system. It interchanges even and odd total derivative counts.}
+  {}
+  {sec:parity}
+\ReaderSymbol{sec:parity}{A_1}
+  {Diagonal part}{Matrix}
+  {Coefficient of $1/t$ in the system, with diagonal entries $-|k|$.}
+  {}
+  {sec:parity}
+\ReaderSymbol{sec:parity}{l}
+  {Series index}{Nonnegative integer}
+  {Power of $t$ in the expansion of $Y$.}
+  {}
+  {sec:parity}
+\ReaderSymbol{sec:parity}{u_l}
+  {Series coefficient}{Vector}
+  {Coefficient of $t^l$ in $Y$, supported on the parity of $l$.}
+  {}
+  {sec:parity}
+\ReaderSymbol{sec:parity}{v_m}
+  {State}{Vector}
+  {Image of $u_{2m}$ under $A_0$ in a space of dimension $r$.}
+  {}
+  {sec:parity}
+\ReaderSymbol{sec:parity}{I}
+  {Identity}{Matrix}
+  {Identity on the product coordinates.}
+  {}
+  {sec:parity}
+% sec:separate
+\ReaderUse{sec:separate}{sec:width}{\C}
+\ReaderUse{sec:separate}{sec:width}{\e}
+\ReaderUse{sec:separate}{sec:width}{\ii}
+\ReaderUse{sec:separate}{sec:width}{\pi}
+\ReaderUse{sec:separate}{sec:width}{D}
+\ReaderUse{sec:separate}{sec:width}{a_j}
+\ReaderUse{sec:separate}{sec:width}{n_j}
+\ReaderUse{sec:separate}{sec:width}{n}
+\ReaderUse{sec:separate}{sec:width}{\lambda_k}
+\ReaderUse{sec:separate}{sec:width}{\lambda}
+\ReaderUse{sec:separate}{sec:parity}{F}
+\ReaderUse{sec:separate}{sec:parity}{I_0}
+\ReaderUse{sec:separate}{sec:parity}{t}
+\ReaderSymbol{sec:separate}{\phi}
+  {Characteristic function}{Function}
+  {Value of $F$ at the imaginary argument $\mathrm i t$, a product of ordinary Bessel functions.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{J_0}
+  {Bessel function}{Entire function}
+  {Ordinary Bessel function of order zero, obtained from $I_0$ at an imaginary argument.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{a}
+  {One length}{Positive real}
+  {Length parameter of a single Bessel equation.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{h_\pm}
+  {Oscillatory mode}{Solution}
+  {One of two conjugate solutions with leading term $t^{-1/2}\mathrm e^{\pm\mathrm i at}$ on the positive ray.}
+  {}
+  {sec:separate}
+\ReaderAlias{sec:separate}{h_\pm}{h_+,h_-}
+\ReaderSymbol{sec:separate}{N_a}
+  {Loop increment}{Nilpotent matrix}
+  {Continuation around zero minus the identity on the solution pair. Its square vanishes.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{y}
+  {Scalar solution}{Function}
+  {Solution of the ordinary Bessel equation with length parameter $a$.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{y_0}
+  {Regular solution}{Function}
+  {Solution $J_0(at)$ taking the value one at zero.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{l}
+  {Expansion index}{Integer}
+  {Power index in the inverse power expansion of a mode.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{L}
+  {Truncation order}{Integer}
+  {Last power index retained in the approximate mode.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{I}
+  {Identity}{Matrix}
+  {Identity operator on the two solutions of the single length equation.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{\Phi}
+  {Fundamental matrix}{Matrix function}
+  {Columns are symmetrized products of the two modes in each length group.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{A}
+  {System matrix}{Rational matrix}
+  {Coefficient matrix of the first order oscillatory system.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{T}
+  {Phase matrix, transpose or cutoff}{Context dependent}
+  {The matrix $T(u)$ multiplies mode $k$ by $\mathrm e^{\mathrm i\lambda_k u}$. A superscript $T$ denotes transpose. In the averaging interval $[T,2T]$ it is a large real parameter.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{U}
+  {Leading matrix}{Invertible matrix}
+  {Constant change of basis induced by the leading vectors of the two modes.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{k}
+  {Mode counts}{Integer vector}
+  {Numbers of negative modes in each group for a column of the fundamental matrix.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{k_j}
+  {Negative mode count}{Integer}
+  {Number of copies of the negative mode in group $j$.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{e}
+  {Output selector}{Row}
+  {Selects the coordinate with no derivatives.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{c_*}
+  {Regular coefficients}{Constant vector}
+  {Nonzero vector expressing $\phi$ as $e\Phi c_*$.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{b}
+  {Output row}{Rational row vector}
+  {Defines the scalar output $b\Phi c$ of a solution column.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{V_b}
+  {Vanishing outputs}{Subspace}
+  {Constant vectors $c$ such that $b\Phi c$ vanishes identically on a tail of the ray.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{c}
+  {Solution coefficients}{Constant vector}
+  {Coefficients of a linear combination of the columns of $\Phi$.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{c_\lambda}
+  {Frequency component}{Vector}
+  {Part of $c$ supported on indices with frequency $\lambda$.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{\R}
+  {Real numbers}{Field}
+  {Allowed values of the phase parameter in the invariance assertion.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{B}
+  {Derivative rows}{Rational matrix}
+  {Independent initial rows for successive derivatives of the output.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{C}
+  {Derivative system}{Rational matrix}
+  {Expresses the derivative of $B\Phi$ as a matrix times $B\Phi$.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{R}
+  {Right inverse}{Rational matrix}
+  {Chosen from a nonzero maximal minor so that $BR$ is the identity.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{v}
+  {Test vector}{Constant vector}
+  {Coefficients for an output that decays rapidly together with its derivatives.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{f_k}
+  {Coordinate vector}{Basis vector}
+  {Basis element corresponding to column $k$ of $\Phi$.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{N}
+  {Loop logarithm}{Nilpotent operator}
+  {Sum of the single factor loop increments restricted to symmetric tensors.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{E_j}
+  {Lowering operator}{Linear map}
+  {Decreases $k_j$ by one with multiplier $k_j$.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{L_j}
+  {Raising operator}{Linear map}
+  {Increases $k_j$ by one with multiplier $n_j-k_j$.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{j}
+  {Index}{Integer}
+  {Selects a length group in the products or a derivative in the construction of $B$.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{\alpha_j}
+  {Off-diagonal coefficient}{Nonzero scalar}
+  {Coefficient of a change of sign in the loop logarithm for group $j$.}
+  {}
+  {sec:separate}
+\ReaderAlias{sec:separate}{\alpha_j}{\beta_j}
+% sec:lower
+\ReaderUse{sec:lower}{sec:width}{b}
+\ReaderUse{sec:lower}{sec:width}{d}
+\ReaderUse{sec:lower}{sec:width}{p}
+\ReaderUse{sec:lower}{sec:width}{\C}
+\ReaderUse{sec:lower}{sec:width}{\ii}
+\ReaderUse{sec:lower}{sec:width}{\e}
+\ReaderUse{sec:lower}{sec:width}{n}
+\ReaderUse{sec:lower}{sec:width}{q_\lambda}
+\ReaderSymbol{sec:lower}{\lambda}
+  {Exponential parameter}{Complex number}
+  {The exponent coefficient in a formal solution. In the application to planar walks it is a real signed sum of step lengths.}
+  {}
+  {sec:lower}
+\ReaderUse{sec:lower}{sec:width}{H}
+\ReaderUse{sec:lower}{sec:width}{P_j}
+\ReaderUse{sec:lower}{sec:width}{r}
+\ReaderUse{sec:lower}{sec:width}{q_0}
+\ReaderUse{sec:lower}{sec:parity}{F}
+\ReaderUse{sec:lower}{sec:parity}{t}
+\ReaderUse{sec:lower}{sec:separate}{\phi}
+\ReaderSymbol{sec:lower}{\mu}
+  {Displacement law}{Probability measure}
+  {Distribution of the squared displacement $H$.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{E}
+  {Euler operator}{Differential operator}
+  {Acts on functions of $x$ as $x$ times differentiation.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{x}
+  {Variable}{Scalar}
+  {Integration variable for the law of $H$ and polynomial variable in the leading polynomial.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{f}
+  {Test function}{Function}
+  {Argument of the functional encoding the recurrence.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{M}
+  {Starting index}{Integer}
+  {A sufficiently large index from which the relation holds.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{\chi}
+  {Cutoff}{Smooth function}
+  {Compactly supported function equal to one near zero.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{\epsilon}
+  {Cutoff scale}{Positive real}
+  {Shrinking scale in the localization of the functional at zero.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{\Theta}
+  {Euler operator}{Differential operator}
+  {Acts on functions of $t$ as $t$ times differentiation.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{\D}
+  {Derivative}{Operator}
+  {Differentiation with respect to $t$.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{L}
+  {Recurrence operator}{Differential operator}
+  {The moment recurrence gives this operator annihilating $F$.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{l}
+  {Product index}{Integer}
+  {Runs from zero to $j-1$ in the differential operator of shift $j$.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{A}
+  {Highest power symbol}{Polynomial}
+  {Symbol of the coefficient of the highest power of $t$ in the recurrence operator.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{\xi}
+  {Symbol variable}{Indeterminate}
+  {Replaces differentiation in the highest power symbol.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{A_i}
+  {Coefficient polynomial}{Polynomial}
+  {Coefficient of $t^i$ in the operator of the indicial lemma, evaluated at the derivative.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{A_m}
+  {Top coefficient}{Nonzero polynomial}
+  {Coefficient of the highest power of $t$ in the indicial lemma.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{q}
+  {Solution count}{Positive integer}
+  {Number of linearly independent formal solutions with common exponential and power factors.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{\gamma}
+  {Common power}{Exponent}
+  {Power of $t$ preceding the formal series. In the application it equals $-n/2$.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{u}
+  {Order of vanishing}{Integer}
+  {Multiplicity of $\lambda$ as a root of $A_m$, zero if the polynomial does not vanish there.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{\alpha}
+  {Series exponent}{Scalar}
+  {Exponent of a power of $t$ acted on after removing the exponential.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{i}
+  {Power index}{Integer}
+  {Exponent of the variable $t$ in the polynomial differential operator.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{j}
+  {Index}{Integer}
+  {Shift of the moment recurrence or derivative order in the indicial lemma.}
+  {}
+  {sec:lower}
+% sec:cancel
+\ReaderUse{sec:cancel}{sec:width}{\ii}
+\ReaderUse{sec:cancel}{sec:width}{\pi}
+\ReaderUse{sec:cancel}{sec:width}{\e}
+\ReaderUse{sec:cancel}{sec:parity}{t}
+\ReaderUse{sec:cancel}{sec:separate}{a}
+\ReaderUse{sec:cancel}{sec:separate}{J_0}
+\ReaderUse{sec:cancel}{sec:separate}{h_\pm}
+\ReaderSymbol{sec:cancel}{x}
+  {Integration variable}{Real number}
+  {Runs from minus one to one in the Bessel integral.}
+  {}
+  {sec:cancel}
+\ReaderSymbol{sec:cancel}{v}
+  {Distance to endpoint}{Nonnegative real}
+  {Distance $1-x$ from the right endpoint of the interval.}
+  {}
+  {sec:cancel}
+% sec:parity
+\ReaderSymbol{sec:parity}{\Re}
+  {Real part}{Projection}
+  {Projects the complex endpoint onto the real axis.}
+  {}
+  {sec:parity}
+\ReaderSymbol{sec:parity}{T}
+  {Transpose}{Matrix operation}
+  {Turns the pair of entries into a column.}
+  {}
+  {sec:parity}
+\ReaderUse{sec:parity}{sec:width}{b}
+% sec:separate
+\ReaderSymbol{sec:separate}{u}
+  {Phase parameter}{Real number}
+  {The diagonal matrix $T(u)$ applies a phase depending on the frequency of each column.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{z}
+  {Bessel argument}{Complex number}
+  {Input variable in the definition of the ordinary Bessel function.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{V_e}
+  {Vanishing scalar outputs}{Subspace}
+  {Vectors whose scalar output vanishes identically. The proposition proves this space is zero.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{O}
+  {Order bound}{Asymptotic notation}
+  {On the positive ray the absolute value is bounded by a constant times the indicated size for large $t$.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{\dd}
+  {Differential}{Integration notation}
+  {Introduces the variable of integration.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{\diag_k}
+  {Diagonal matrix}{Matrix construction}
+  {Places the given entry for index $k$ on the diagonal.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{b_j}
+  {Derivative row}{Rational row}
+  {Multiplying by the fundamental matrix gives the corresponding derivative of the original output row.}
+  {}
+  {sec:separate}
+\ReaderAlias{sec:separate}{b_j}{b_0,b_{j+1}}
+\ReaderSymbol{sec:separate}{N_{a_j}}
+  {Single group increment}{Matrix}
+  {Continuation minus the identity for one factor of length $a_j$.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{N_{\rm diag}}
+  {Diagonal part}{Matrix}
+  {Part of the loop logarithm that leaves each basis line fixed as a subspace.}
+  {}
+  {sec:separate}
+% proof-lem:pair
+\ReaderSymbol{proof-lem:pair}{u}
+  {Rescaled solution}{Function}
+  {Multiplying $y$ by $\sqrt t$ removes the first derivative from its equation.}
+  {}
+  {proof-lem:pair}
+\ReaderSymbol{proof-lem:pair}{s}
+  {Integration variable}{Real number}
+  {Variable of integration in the construction of solutions.}
+  {}
+  {proof-lem:pair}
+\ReaderSymbol{proof-lem:pair}{T}
+  {Ray cutoff}{Positive real}
+  {Lower endpoint of a ray on which the integral operator has small norm.}
+  {}
+  {proof-lem:pair}
+\ReaderSymbol{proof-lem:pair}{c_l^+}
+  {Mode coefficient}{Complex number}
+  {Coefficient of an inverse power of $t$ in the expansion of the mode indicated by the superscript.}
+  {}
+  {proof-lem:pair}
+\ReaderAlias{proof-lem:pair}{c_l^+}{c_0^+,c_{l-1}^+}
+% proof-prop:modes
+\ReaderSymbol{proof-prop:modes}{s}
+  {Number of groups}{Positive integer}
+  {Number of distinct step lengths in the conjugation formula.}
+  {}
+  {proof-prop:modes}
+% sec:lower
+\ReaderUse{sec:lower}{sec:width}{m}
+\ReaderUse{sec:lower}{sec:separate}{\dd}
+\ReaderSymbol{sec:lower}{h}
+  {Euler power}{Nonnegative integer}
+  {Exponent of the Euler operator before commuting derivatives to the right.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{\ord_\lambda}
+  {Order of vanishing}{Integer}
+  {Multiplicity of the root at $\lambda$, zero if the value there is nonzero.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{\ord_0}
+  {Order at zero}{Integer}
+  {Smallest exponent with nonzero coefficient in the polynomial.}
+  {}
+  {sec:lower}
+% lem:indicial
+\ReaderSymbol{lem:indicial}{m}
+  {Top power}{Nonnegative integer}
+  {Highest power of $t$ multiplying a nonzero coefficient polynomial in the differential operator.}
+  {}
+  {lem:indicial}
+% proof-lem:indicial
+\ReaderSymbol{proof-lem:indicial}{m}
+  {Top power}{Nonnegative integer}
+  {Highest power of $t$ multiplying a nonzero coefficient polynomial in the differential operator.}
+  {}
+  {proof-lem:indicial}
+\ReaderSymbol{proof-lem:indicial}{h}
+  {Largest exponent shift}{Integer}
+  {Maximum of $i-j$ over the monomials remaining after conjugation.}
+  {}
+  {proof-lem:indicial}
+% proof-thm:width
+\ReaderSymbol{proof-thm:width}{h}
+  {Term count}{Positive integer}
+  {Number of nonzero coefficients of the real polynomial in the root count.}
+  {}
+  {proof-thm:width}
+% sec:cancel
+\ReaderUse{sec:cancel}{sec:separate}{O}
+\ReaderUse{sec:cancel}{sec:separate}{\dd}
+% sec:parity
+\ReaderSymbol{sec:parity}{Y_{k+e_j}}
+  {Higher neighbour}{Coordinate}
+  {One more differentiated factor in group $j$.}
+  {}
+  {sec:parity}
+\ReaderSymbol{sec:parity}{Y_{k-e_j}}
+  {Lower neighbour}{Coordinate}
+  {One fewer differentiated factor in group $j$.}
+  {}
+  {sec:parity}
+\ReaderSymbol{sec:parity}{u_{l-1}}
+  {Previous coefficient}{Vector}
+  {Coefficient of the preceding power in the series for $Y$.}
+  {}
+  {sec:parity}
+\ReaderSymbol{sec:parity}{u_{2m}}
+  {Even coefficient}{Vector}
+  {Coefficient of $t^{2m}$ in $Y$, before applying the matrix that exchanges parity.}
+  {}
+  {sec:parity}
+\ReaderSymbol{sec:parity}{u_{2m+2}}
+  {Next even coefficient}{Vector}
+  {Its zero coordinate gives the output for moment index $m+1$ after normalization.}
+  {}
+  {sec:parity}
+\ReaderSymbol{sec:parity}{v_{m+1}}
+  {Next state}{Vector}
+  {The image of the next even coefficient under the constant matrix.}
+  {}
+  {sec:parity}
+% sec:separate
+\ReaderSymbol{sec:separate}{c_l^\pm}
+  {Mode coefficient}{Complex number}
+  {Coefficient of an inverse power of $t$ in the expansion of the indicated oscillatory mode.}
+  {}
+  {sec:separate}
+\ReaderAlias{sec:separate}{c_l^\pm}{c_1^\pm}
+\ReaderSymbol{sec:separate}{f_{k-e_j}}
+  {Lower neighbour}{Basis vector}
+  {One fewer negative mode in group $j$.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{f_{k+e_j}}
+  {Higher neighbour}{Basis vector}
+  {One more negative mode in group $j$.}
+  {}
+  {sec:separate}
+% sec:lower
+\ReaderSymbol{sec:lower}{C^d}
+  {Differentiability class}{Function space}
+  {Functions with continuous derivatives through order $d$, with uniform control of those derivatives and the function on the compact interval.}
+  {}
+  {sec:lower}
+% sec:lower
+\ReaderSymbol{sec:lower}{\mathcal L}
+  {Recurrence functional}{Linear functional}
+  {Integrates the weighted sum of Euler derivatives against the law of the squared displacement. Its value on a monomial gives the corresponding moment relation.}
+  {}
+  {sec:lower}
+\ReaderSymbol{sec:lower}{\partial_x}
+  {Derivative}{Operator}
+  {Differentiation with respect to the variable of the displacement law.}
+  {}
+  {sec:lower}
+% sec:parity
+\ReaderSymbol{sec:parity}{(A_0Y)_k}
+  {Coordinate of the matrix product}{Scalar function}
+  {The component at index $k$ after applying the constant matrix. Only neighbouring derivative counts contribute.}
+  {}
+  {sec:parity}
+\ReaderSymbol{lem:indicial}{\lambda}
+  {Exponential parameter}{Complex number}
+  {The coefficient of $t$ in the common exponential factor of the formal solutions. The lemma imposes no signed-sum condition.}
+  {}
+  {lem:indicial}
+\ReaderUse{proof-lem:indicial}{lem:indicial}{\lambda}

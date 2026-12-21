@@ -1,0 +1,10 @@
+{
+  "fig:changes": {
+    "kind": "svg",
+    "number": 1,
+    "file": "changes.svg",
+    "clip": [170, 285, 442, 361],
+    "stylesheet": "drawings.css",
+    "alt": "Horizontal arrows decrease a sum by two and dashed downward arrows by six. The upper ten can move down and the lower ten can move right."
+  }
+}

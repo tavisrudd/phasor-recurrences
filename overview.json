@@ -1,0 +1,48 @@
+{
+  "context": "How far apart must the first and last shifts in a [polynomial recurrence](term:recurrence) for the moments of squared displacement be? The minimum width was known for equal steps with independent uniform directions. For arbitrary positive lengths, count the ways to reverse steps within each length group and leave a positive sum, counting coincident sums separately.",
+  "results": [
+    [
+      "thm:width",
+      "Minimum width and forced factors for all positive step lengths."
+    ],
+    [
+      "prop:modes",
+      "Independent series even where frequencies coincide."
+    ],
+    [
+      "lem:indicial",
+      "How independent series force a repeated root."
+    ]
+  ],
+  "guides": [
+    {
+      "pdf": "visual_proof/phasor-width.pdf",
+      "text": "Visual guide"
+    }
+  ],
+  "matters": [
+    "Consider steps of lengths 3, 1, 1, 1 and 10. Reversing the first step and reversing all three unit steps both give 10. The two choices force a double root at 100 in [every leading polynomial](result:thm:width). Counting distinct endpoints alone would miss one shift.",
+    "Even allowing gaps between shifts, the shortest relation still needs nine terms. A zero sum works differently. It contributes nothing to the minimum width."
+  ],
+  "figure": {
+    "title": "Does a collision save a shift?",
+    "text": "Change the lengths and watch the positive sums group together. Each mark counts one choice of how many steps to reverse in each group of equal lengths. Compare the count with [the minimum width](result:thm:width)."
+  },
+  "related": [
+    {
+      "paper": "phasor-moments",
+      "relation": "How to compute the moments and their gradients for steps with lengths in integer ratios."
+    }
+  ],
+  "terms": {
+    "recurrence": {
+      "title": "Polynomial recurrence",
+      "text": "A weighted sum of consecutive moments vanishes for every sufficiently large index. The weights are polynomials in that index. The width is the difference between the largest and smallest shifts with nonzero weights. The leading polynomial keeps the coefficients of the highest degree and uses each shift as an exponent.",
+      "pictures": [],
+      "more": {
+        "text": "The recurrence and its leading polynomial",
+        "url": "https://tavisrudd.github.io/phasor-recurrences/main.pdf#page=1"
+      }
+    }
+  }
+}

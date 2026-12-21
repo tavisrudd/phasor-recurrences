@@ -1,0 +1,16 @@
+:root{color-scheme:light dark}
+body{margin:0;color:var(--ink,CanvasText);background:var(--paper,Canvas)}
+main{max-width:40em;padding:.7em;margin:auto}
+h1{font-size:1.25em}
+.embed h1{display:none}
+fieldset{display:flex;flex-wrap:wrap;gap:.5em 1em;border:0;padding:.25em 0;margin:0}
+legend{font-style:italic}
+label{cursor:pointer}
+a{color:var(--blue)}
+input{accent-color:var(--rust)}
+svg{width:100%;display:block;margin:.5em 0}
+text{text-anchor:middle;fill:currentColor;font-size:var(--svg-small)}
+line{stroke:currentColor}
+circle{fill:var(--blue,CanvasText)}
+.multiple{fill:var(--rust,CanvasText)}
+output{display:block;line-height:1.45}
